@@ -31,14 +31,9 @@
   .lock{min-height:100dvh;display:flex;align-items:center;justify-content:center;padding:28px 4px}
   .lock-card{width:100%;max-width:400px;text-align:center;padding:8px 6px}
   .lock-logo{width:190px;max-width:62%;height:auto;display:block;margin:0 auto 18px}
-  .monogram{width:74px;height:74px;margin:0 auto 16px;border:1px solid var(--gold);
-    border-radius:50%;display:flex;align-items:center;justify-content:center;
-    font-family:"Cormorant Garamond",serif;font-size:24px;font-weight:600;color:var(--gold);
-    letter-spacing:.04em;background:var(--paper)}
   .gold-rule{width:56px;height:1px;background:var(--gold);margin:14px auto}
   .lock-card h1{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:600;margin:0;line-height:1.1}
   .lock-sub{margin:2px 0 4px;font-size:16px}
-  .lock-note{color:var(--muted);font-size:13.5px;margin:0 0 22px}
   .field{text-align:left;margin-bottom:12px}
   .field label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
   .field label .en{color:var(--muted);font-weight:500}
@@ -229,6 +224,116 @@
   .sheet-msg{display:none;margin:var(--sp-12) 0 0;font-size:var(--fs-12);color:var(--muted);text-align:center}
   .sheet-msg.show{display:block}
   .sheet-msg.err{color:var(--err)}
+
+  /* ---------- Fun layer: Apple-Music energy (May, 14 Dec) ---------- */
+  :root{--pop:#FA2D48;--pop2:#FF7A59;--pop-grad:linear-gradient(135deg,#FA2D48,#FF7A59)}
+  body{background:
+    radial-gradient(560px 300px at 110% -60px,rgba(250,45,72,.13),transparent 65%),
+    radial-gradient(520px 320px at -20% 180px,rgba(255,176,66,.16),transparent 65%),
+    radial-gradient(600px 360px at 90% 62%,rgba(124,92,255,.10),transparent 65%),
+    var(--bg)}
+  /* Lock: playful */
+  .lock-card{animation:lockIn .55s cubic-bezier(.2,1.4,.36,1)}
+  @keyframes lockIn{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+  .lock-logo{width:210px}
+  .lock-card h1{font-size:42px;letter-spacing:.01em}
+  .lock-sub{font-weight:700;color:var(--pop)}
+  .gold-rule{width:72px;height:5px;border-radius:99px;background:var(--pop-grad);margin:16px auto 24px}
+  .field input{border-radius:16px;border-color:transparent;background:#fff;
+    box-shadow:0 2px 14px rgba(43,38,34,.07)}
+  .field input:focus{outline:none;border-color:transparent;box-shadow:0 0 0 3px rgba(250,45,72,.28)}
+  .unlock-btn{min-height:56px;border-radius:99px;background:var(--pop-grad);
+    color:#fff;font-size:16.5px;box-shadow:0 10px 24px rgba(250,45,72,.32);
+    transition:transform .15s ease,box-shadow .15s ease}
+  .unlock-btn:active{background:var(--pop-grad);transform:scale(.97);box-shadow:0 4px 12px rgba(250,45,72,.3)}
+  .lock-error{border-radius:16px}
+  /* Header + progress */
+  .hdr-name{font-size:22px}
+  .progress{background:rgba(250,247,242,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+  .progress-count{color:var(--pop);font-size:17px}
+  .progress-track{height:7px;border-radius:99px;background:#EFE4D2}
+  .progress-fill{background:var(--pop-grad);border-radius:99px;transition:width .6s cubic-bezier(.2,1.2,.36,1)}
+  .progress-cta{border:0;background:#fff;color:var(--pop);font-weight:700;
+    box-shadow:0 3px 12px rgba(43,38,34,.10);transition:transform .15s ease}
+  .progress-cta:active{transform:scale(.95)}
+  .progress-cta.done{color:var(--ok)}
+  .info-btn{border:0;background:#fff;box-shadow:0 3px 12px rgba(43,38,34,.10);color:var(--pop)}
+  /* Scene rows as playlist cards with artwork tiles */
+  .program-list{gap:10px}
+  .scene-row{border:0;border-radius:20px;background:#fff;padding:10px 12px;
+    box-shadow:0 3px 16px rgba(43,38,34,.07);
+    transition:transform .16s ease,box-shadow .16s ease,background .2s ease}
+  .scene-row.non-main:active{background:#fff;transform:scale(.98)}
+  .scene-char{width:52px;height:52px;border-radius:15px;padding:3px;
+    background:linear-gradient(140deg,hsl(var(--h,20) 85% 78%),hsl(calc(var(--h,20) + 45) 85% 64%));
+    box-shadow:0 5px 14px hsl(var(--h,20) 70% 60% / .38)}
+  .scene-row.main{min-height:104px;border-left:0;padding:14px;
+    background:linear-gradient(120deg,#FFF6E9,#FFF0F2);
+    box-shadow:0 8px 24px rgba(250,45,72,.13),inset 0 0 0 2px rgba(176,141,87,.45)}
+  .scene-row.main .scene-char{width:74px;height:74px;border-radius:19px;padding:4px}
+  .scene-row.chosen{background:linear-gradient(120deg,#FFF3D9,#FFE9EC)}
+  .scene-row.unpicked{border:2px dotted #D9C49A;background:rgba(255,255,255,.6);box-shadow:none}
+  .scene-row.main.unpicked{border:2.5px dotted var(--gold);background:rgba(255,250,240,.75);box-shadow:none}
+  .scene-row.pending{background:linear-gradient(120deg,#FFF4DE,#FFEEDD);box-shadow:0 6px 20px rgba(192,122,18,.16)}
+  .scene-name{font-family:"Noto Sans Myanmar",system-ui,sans-serif;font-weight:700}
+  .icon-chip.main-ic{background:var(--pop-grad);box-shadow:0 3px 8px rgba(250,45,72,.35)}
+  .icon-chip.client-ic{background:#FFE9A8;border-color:#E9B949;animation:starPop .45s cubic-bezier(.2,1.6,.36,1)}
+  @keyframes starPop{0%{transform:scale(.4) rotate(-24deg)}100%{transform:scale(1) rotate(0)}}
+  /* Play + choose buttons */
+  .play-btn{border:0;background:var(--pop-grad);color:#fff;font-size:15px;
+    box-shadow:0 6px 16px rgba(250,45,72,.34);transition:transform .15s ease}
+  .play-btn:active{transform:scale(.9)}
+  .play-btn.small{width:40px;height:40px}
+  .primary-btn{border-radius:99px;transition:transform .15s ease,box-shadow .15s ease}
+  .primary-btn:active{transform:scale(.95)}
+  .primary-btn.fill{border:0;background:var(--pop-grad);color:#fff;box-shadow:0 7px 18px rgba(250,45,72,.3)}
+  .primary-btn.outline{border:2px solid var(--gold);background:#fff}
+  .row-chev{color:#C9B48C}
+  /* Bottom sheet */
+  .sheet{border-radius:26px 26px 0 0;background:#FFFCF7}
+  .sheet.show{animation:sheetSpring .42s cubic-bezier(.22,1.35,.36,1)}
+  @keyframes sheetSpring{from{transform:translateY(70px);opacity:.4}to{transform:none;opacity:1}}
+  .sheet-grab{width:52px;height:5px;background:#E4D5BC}
+  .sheet-char{width:60px;height:60px;border-radius:17px;padding:3px;
+    background:linear-gradient(140deg,#FFC9A8,#FA2D48);box-shadow:0 6px 16px rgba(250,45,72,.3)}
+  .sheet-title{font-family:"Noto Sans Myanmar",system-ui,sans-serif;font-weight:700;font-size:18px}
+  .sheet-label{color:var(--pop);font-size:13px;text-transform:none}
+  .pick-row{gap:12px;padding:9px 10px;border-bottom:0;border-radius:17px;transition:background .18s ease,transform .15s ease}
+  .pick-row:active{transform:scale(.985)}
+  .pick-art{width:48px;height:48px;flex:0 0 auto;border-radius:13px;display:flex;align-items:center;justify-content:center;
+    color:#fff;font-size:21px;font-weight:700;box-shadow:0 5px 13px rgba(43,38,34,.18)}
+  .pick-row:nth-of-type(5n+1) .pick-art{background:linear-gradient(140deg,#FA2D48,#FF7A59)}
+  .pick-row:nth-of-type(5n+2) .pick-art{background:linear-gradient(140deg,#7C5CFF,#4EA8FF)}
+  .pick-row:nth-of-type(5n+3) .pick-art{background:linear-gradient(140deg,#00B37E,#7BD88F)}
+  .pick-row:nth-of-type(5n+4) .pick-art{background:linear-gradient(140deg,#FF9F1C,#FFD23F)}
+  .pick-row:nth-of-type(5n+5) .pick-art{background:linear-gradient(140deg,#EC4899,#A855F7)}
+  .pick-title{font-weight:600}
+  .pick-row.selected{background:linear-gradient(120deg,#FFF3D9,#FFE9EC)}
+  .pick-row.selected .pick-title{color:var(--ink)}
+  .pick-choose{border:0;border-radius:99px;background:#F3E9D8;color:var(--ink);font-weight:700;transition:transform .15s ease}
+  .pick-choose:active{transform:scale(.94)}
+  .pick-row.selected .pick-choose{background:var(--pop-grad);color:#fff;box-shadow:0 6px 15px rgba(250,45,72,.3)}
+  .sheet .field input{border-radius:15px}
+  .sheet .field input:focus{box-shadow:0 0 0 3px rgba(250,45,72,.25);border-color:transparent}
+  .step-btn{border:0;border-radius:14px;background:#F3E9D8;color:var(--pop)}
+  .step-btn:active{background:#FFE0E6}
+  .time-input{border-radius:14px;border-color:transparent;box-shadow:inset 0 0 0 1.5px var(--line)}
+  .sheet-save{border-radius:99px;background:var(--pop-grad);color:#fff;box-shadow:0 9px 22px rgba(250,45,72,.3)}
+  .sheet-save:disabled{background:#EADFC9;color:#A08D6E;box-shadow:none}
+  .sheet-save:not(:disabled):active{background:var(--pop-grad);transform:scale(.98)}
+  .sheet-omakase{border-radius:99px}
+  .confirm-card{border:0;border-radius:17px;background:linear-gradient(120deg,#FFF3D9,#FFE9EC)}
+  .confirm-thumb{border-radius:10px}
+  /* Floating send bar */
+  .save-bar{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
+    border:0;border-radius:22px;background:rgba(43,38,34,.94);color:#FFF7EA;
+    box-shadow:0 14px 34px rgba(43,38,34,.32);padding:12px 14px}
+  .save-bar .primary-btn.fill{box-shadow:0 7px 18px rgba(250,45,72,.45)}
+  .save-bar-msg{color:#E9DCC4}
+  @media (prefers-reduced-motion:reduce){
+    .lock-card,.sheet.show,.icon-chip.client-ic{animation:none}
+    .scene-row,.play-btn,.primary-btn,.unlock-btn,.pick-row{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -237,11 +342,9 @@
   <section class="lock" id="lock">
     <form class="lock-card" id="lock-form">
       <img class="lock-logo" id="lock-logo" alt="Amoré Wedding Tokyo" />
-      <div class="monogram" aria-hidden="true">K&amp;M</div>
       <h1>Wedding Music</h1>
       <p class="lock-sub">ပွဲသီချင်းစာရင်း</p>
       <div class="gold-rule" aria-hidden="true"></div>
-      <p class="lock-note">Kyaw Soe Han &amp; May Phyu Sin အတွက် ပြင်ထားတာပါနော်</p>
       <div class="field">
         <label for="lock-date">ပွဲနေ့ရက် <span class="en">Wedding date</span></label>
         <input id="lock-date" type="text" inputmode="numeric" autocomplete="off" placeholder="YYYY / MM / DD" />
@@ -470,7 +573,7 @@
         +'<span class="row-chev" aria-hidden="true">›</span>';
     }
     var openAttrs=main?"":' data-open="'+i+'" role="button" tabindex="0" aria-label="'+esc(s[1])+' သီချင်းပြောင်းရန်"';
-    return '<section class="scene-row'+cls+'" id="row-'+i+'"'+openAttrs+'>'
+    return '<section class="scene-row'+cls+'" id="row-'+i+'" style="--h:'+((i*47)%360)+'"'+openAttrs+'>'
       +'<img class="scene-char" src="'+CHARS[s[0]]+'" alt="" loading="lazy" />'
       +'<div class="scene-info">'
       +'<h3 class="scene-name">'+name+'</h3>'
@@ -552,6 +655,7 @@
           return '<div class="pick-row'+(p===sheetPickTitle?" selected":"")+'" data-title="'+esc(p)+'">'
             +'<a class="play-btn" href="https://www.youtube.com/results?search_query='
             +encodeURIComponent(p)+'" target="_blank" rel="noopener noreferrer" aria-label="နားထောင်ရန်">▶</a>'
+            +'<span class="pick-art" aria-hidden="true">♪</span>'
             +'<span class="pick-title">'+esc(p)+'</span>'
             +'<button type="button" class="pick-choose">ဒါရွေးမယ်</button></div>';
         }).join("")
