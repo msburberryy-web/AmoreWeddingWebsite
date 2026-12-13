@@ -85,6 +85,11 @@
   .scene-row.main{min-height:96px;padding:var(--sp-12);border-left:4px solid var(--gold);
     box-shadow:0 1px 0 rgba(176,141,87,.12)}
   .scene-row.chosen{background:var(--gold-soft);border-color:var(--gold)}
+  /* Unpicked = empty slot: dotted outline waiting to be filled (May, 13 Dec) */
+  .scene-row.unpicked{border:1.5px dotted #C9B48C;background:rgba(255,253,249,.55)}
+  .scene-row.main.unpicked{border:2px dotted var(--gold);border-left:4px dotted var(--gold);
+    box-shadow:none}
+  .scene-row{transition:border-color .2s ease,background .2s ease}
   .scene-row.pending{background:#FBF1DE;border-color:var(--amber)}
   .scene-row.main.pending{border-left-color:var(--gold)}
   .scene-char{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--bg)}
@@ -109,8 +114,8 @@
   .state-tag.amore{background:var(--bg);border:1px solid var(--line);color:var(--muted);font-weight:600}
   .amber-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);
     margin-right:var(--sp-4);vertical-align:middle}
-  .omakase-pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--bg);
-    border:1px solid var(--line);color:var(--muted);font-size:var(--fs-12)}
+  .omakase-pill{display:inline-block;padding:2px 10px;border-radius:999px;background:transparent;
+    border:1px dotted #C9B48C;color:var(--muted);font-size:var(--fs-12)}
   .scene-actions{display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-8);flex:0 0 auto}
   .play-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);
     background:var(--paper);color:var(--gold);font-size:var(--fs-14);display:flex;
@@ -160,16 +165,60 @@
     background:transparent;color:var(--ink);font-size:var(--fs-14);font-weight:600;white-space:nowrap}
   .pick-row.selected .pick-choose{background:var(--gold);color:#FFFDF9}
   .sheet .field{margin-top:var(--sp-16)}
-  .yt-preview{display:none;align-items:center;gap:var(--sp-12);margin-top:var(--sp-8);
-    padding:var(--sp-8);border:1px solid var(--line);border-radius:7px;background:var(--bg)}
-  .yt-preview.show{display:flex}
-  .yt-preview img{width:72px;height:40px;object-fit:cover;border-radius:4px;flex:0 0 auto}
-  .yt-preview p{margin:0;font-size:var(--fs-12);min-width:0}
-  .note-fold{margin-top:var(--sp-12)}
+  .sheet .field input{transition:border-color .18s ease,box-shadow .18s ease}
+  .sheet .field input:focus{outline:none;border-color:var(--gold);
+    box-shadow:0 0 0 3px rgba(176,141,87,.18)}
+  .sheet-or{display:flex;align-items:center;gap:var(--sp-12);margin:var(--sp-16) 0 0;
+    color:var(--muted);font-size:var(--fs-12)}
+  .sheet-or::before,.sheet-or::after{content:"";flex:1;border-top:1px dotted #C9B48C}
+  /* URL → title confirmation card */
+  .confirm-card{display:none;margin-top:var(--sp-8);padding:var(--sp-12);
+    border:1px solid var(--gold);border-radius:8px;background:var(--gold-soft)}
+  .confirm-card.show{display:block;animation:fadeUp .22s ease}
+  .confirm-card.warn{border-color:var(--amber);background:#FBF1DE}
+  .confirm-top{display:flex;align-items:center;gap:var(--sp-12)}
+  .confirm-thumb{width:80px;height:45px;object-fit:cover;border-radius:5px;flex:0 0 auto;
+    background:var(--bg)}
+  .confirm-thumb.hidden{display:none}
+  .confirm-meta{min-width:0}
+  .confirm-kicker{margin:0;font-size:11.5px;font-weight:700;letter-spacing:.03em;color:var(--gold)}
+  .confirm-title{margin:2px 0 0;font-size:var(--fs-14);font-weight:600;line-height:1.4;
+    overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .confirm-note{margin:var(--sp-8) 0 0;font-size:var(--fs-12);color:var(--muted)}
+  .confirm-use{margin-top:var(--sp-8);min-height:44px;padding:0 var(--sp-12);border-radius:7px;
+    border:1px solid var(--gold);background:var(--paper);color:var(--ink);
+    font-size:var(--fs-12);font-weight:700}
+  .confirm-check{display:flex;align-items:center;gap:var(--sp-8);margin-top:var(--sp-12);
+    padding-top:var(--sp-12);border-top:1px dotted #C9B48C;min-height:44px;cursor:pointer;
+    font-size:var(--fs-14);font-weight:600}
+  .confirm-check input{width:22px;height:22px;accent-color:var(--gold);flex:0 0 auto;margin:0}
+  /* Start-at minute:second stepper */
+  .time-row{display:flex;align-items:center;gap:var(--sp-8)}
+  .time-unit{display:flex;align-items:center;gap:var(--sp-4)}
+  .step-btn{width:44px;height:50px;border:1px solid var(--line);border-radius:7px;
+    background:var(--bg);color:var(--gold);font-size:20px;font-weight:700;line-height:1;
+    transition:background .15s ease}
+  .step-btn:active{background:var(--gold-soft)}
+  .time-input{width:58px;min-height:50px;padding:10px 4px;border:1px solid var(--line);
+    border-radius:7px;background:var(--paper);color:var(--ink);font-size:18px;font-weight:600;
+    text-align:center;font-variant-numeric:tabular-nums}
+  .time-colon{font-size:20px;font-weight:700;color:var(--muted)}
+  .time-suffix{font-size:var(--fs-12);color:var(--muted)}
+  .field-hint{margin:var(--sp-4) 0 0;font-size:var(--fs-12);color:var(--muted)}
+  .note-fold{margin-top:var(--sp-8)}
   .note-fold summary{font-size:var(--fs-14);color:var(--muted);cursor:pointer;min-height:44px;
     display:flex;align-items:center}
   .sheet-save{width:100%;min-height:52px;margin-top:var(--sp-16);border:0;border-radius:7px;
-    background:var(--ink);color:#F7F0E1;font-size:var(--fs-16);font-weight:700}
+    background:var(--ink);color:#F7F0E1;font-size:var(--fs-16);font-weight:700;
+    transition:opacity .18s ease,background .18s ease}
+  .sheet-save:disabled{background:#D8CDB6;color:#8A7D6B;cursor:not-allowed}
+  .sheet-save:not(:disabled):active{background:#453B31}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .backdrop{transition:opacity .2s ease}
+  .sheet.show{animation:sheetUp .26s cubic-bezier(.32,.72,.28,1)}
+  @keyframes sheetUp{from{transform:translateY(24px);opacity:.6}to{transform:none;opacity:1}}
+  .pick-choose{transition:background .15s ease,color .15s ease}
+  .primary-btn{transition:background .15s ease,border-color .15s ease}
   .sheet-msg{display:none;margin:var(--sp-12) 0 0;font-size:var(--fs-12);color:var(--muted);text-align:center}
   .sheet-msg.show{display:block}
   .sheet-msg.err{color:var(--err)}
@@ -223,23 +272,59 @@
       <button type="button" class="sheet-close" id="sheet-close" aria-label="ပိတ်ရန်">✕</button>
     </div>
     <div id="sheet-picks"></div>
+    <p class="sheet-or" id="sheet-or">ဒါမှမဟုတ် ကိုယ်ပိုင် link ထည့်ပါ · or paste your own link</p>
     <div class="field">
-      <label for="sheet-yt">ကိုယ်ပိုင် YouTube link <span class="en">Your own YouTube link</span></label>
-      <input id="sheet-yt" type="url" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…" />
+      <label for="sheet-url">သီချင်း URL <span class="en">Music URL (YouTube, Drive etc)</span></label>
+      <input id="sheet-url" type="url" inputmode="url" autocomplete="off" autocapitalize="off"
+        spellcheck="false" placeholder="https://… (YouTube / Google Drive link)" />
     </div>
-    <div class="yt-preview" id="sheet-yt-preview"><img alt="" /><p></p></div>
+    <div class="confirm-card" id="sheet-confirm">
+      <div class="confirm-top">
+        <img class="confirm-thumb hidden" id="confirm-thumb" alt="" />
+        <div class="confirm-meta">
+          <p class="confirm-kicker" id="confirm-kicker">LINK က ခေါင်းစဉ် · TITLE FROM LINK</p>
+          <p class="confirm-title" id="confirm-title"></p>
+        </div>
+      </div>
+      <p class="confirm-note" id="confirm-note"></p>
+      <button type="button" class="confirm-use hidden" id="confirm-use">link ခေါင်းစဉ် သုံးမယ် · Use link title</button>
+      <label class="confirm-check" for="sheet-confirm-check">
+        <input type="checkbox" id="sheet-confirm-check" />
+        <span>ခေါင်းစဉ် မှန်ပါတယ် <span class="en" style="color:var(--muted);font-weight:500">Title is correct</span></span>
+      </label>
+    </div>
     <div class="field">
       <label for="sheet-song">သီချင်းခေါင်းစဉ် <span class="en">Song title</span></label>
       <input id="sheet-song" type="text" autocomplete="off" placeholder="Song title – Artist" />
     </div>
+    <div class="field">
+      <label>စဖွင့်မယ့်အချိန် <span class="en">Start at (minute : second)</span></label>
+      <div class="time-row">
+        <div class="time-unit">
+          <button type="button" class="step-btn" data-step="min:-1" aria-label="မိနစ် လျှော့">−</button>
+          <input class="time-input" id="sheet-min" type="number" inputmode="numeric"
+            min="0" max="59" value="0" aria-label="မိနစ် minute" />
+          <button type="button" class="step-btn" data-step="min:1" aria-label="မိနစ် တိုး">+</button>
+        </div>
+        <span class="time-colon" aria-hidden="true">:</span>
+        <div class="time-unit">
+          <button type="button" class="step-btn" data-step="sec:-5" aria-label="စက္ကန့် လျှော့">−</button>
+          <input class="time-input" id="sheet-sec" type="number" inputmode="numeric"
+            min="0" max="59" value="0" aria-label="စက္ကန့် second" />
+          <button type="button" class="step-btn" data-step="sec:5" aria-label="စက္ကန့် တိုး">+</button>
+        </div>
+        <span class="time-suffix">မိနစ် : စက္ကန့်</span>
+      </div>
+      <p class="field-hint" id="sheet-time-hint">0:00 ဆိုရင် အစကနေ စဖွင့်မယ် · 0:00 = from the start</p>
+    </div>
     <details class="note-fold" id="sheet-note-fold">
       <summary>မှတ်ချက် ထည့်မယ် (optional)</summary>
       <div class="field">
-        <label for="sheet-note">စဖွင့်စေချင်တဲ့ timing <span class="en">Start timing</span></label>
+        <label for="sheet-note">မှတ်ချက် <span class="en">Note</span></label>
         <input id="sheet-note" type="text" autocomplete="off" placeholder="ဥပမာ — chorus ကနေ စဖွင့်ပေးပါ" />
       </div>
     </details>
-    <button type="button" class="sheet-save" id="sheet-save">Save</button>
+    <button type="button" class="sheet-save" id="sheet-save" disabled>Save</button>
     <p class="sheet-msg" id="sheet-msg"></p>
   </div>
 </section>
@@ -292,7 +377,7 @@
     [61,"သတို့သား/သတို့သမီး အနားယူခန်းသို့","新郎新婦退官","像晴天像雨天 – 汪苏泷 (Silence Wang)",true,"https://youtu.be/YvMVSdjvI8g",false,[]]
   ];
 
-  /* pending[index] = {title, yt, note} — chosen in sheet, not yet sent */
+  /* pending[index] = {title, yt(music url), startSec, note} — chosen in sheet, not yet sent */
   var pending = {};
   var sheetIndex = -1;
 
@@ -340,7 +425,7 @@
 
   function rowHtml(i){
     var s=SCENES[i], chosen=isChosen(i), st=stateOf(i), yt=displayYt(i), main=!!s[6];
-    var cls=(main?" main":" non-main")+(st==="client"?" chosen":(st==="pending"?" pending":""));
+    var cls=(main?" main":" non-main")+(st==="client"?" chosen":(st==="pending"?" pending":(st==="omakase"?" unpicked":"")));
     var name=esc(s[1])+(main?' <span class="main-chip">🎵 အဓိကနေရာ</span>':"")
       +'<span class="scene-jp jp">'+esc(s[2])+'</span>';
     var actions="";
@@ -439,16 +524,31 @@
         Array.prototype.forEach.call(document.querySelectorAll(".pick-row"),function(r){
           r.classList.remove("selected");});
         row.classList.add("selected");
+        /* A pick replaces any pasted link, so title and URL can never
+           disagree (May, 13 Dec: no stale title left with a new URL). */
+        document.getElementById("sheet-url").value="";
+        resetUrlState();
         document.getElementById("sheet-song").value=row.getAttribute("data-title");
         hideSheetMsg();
+        validateSheet();
       });
     });
-    document.getElementById("sheet-yt").value=pending[i]?pending[i].yt:"";
-    document.getElementById("sheet-song").value=current;
+    document.getElementById("sheet-or").style.display=picks.length?"":"none";
+    var startSec=pending[i]?(pending[i].startSec||0):0;
+    document.getElementById("sheet-min").value=Math.floor(startSec/60);
+    document.getElementById("sheet-sec").value=startSec%60;
     document.getElementById("sheet-note").value=pending[i]?pending[i].note:"";
     document.getElementById("sheet-note-fold").open=!!(pending[i]&&pending[i].note);
-    document.getElementById("sheet-yt-preview").classList.remove("show");
+    /* Prefill the existing title+link pair, then re-verify it: the client
+       must tick "title is correct" before re-saving, so an old mismatched
+       pair (e.g. "Profile Video" + Drive link) cannot slip through. */
+    var existingUrl=pending[i]?pending[i].yt:(stateOf(i)==="client"?s[5]:"");
+    document.getElementById("sheet-song").value=current;
+    document.getElementById("sheet-url").value=existingUrl||"";
+    resetUrlState();
+    if(existingUrl) handleUrl(existingUrl,true);
     hideSheetMsg();
+    validateSheet();
     backdrop.classList.add("show");
     sheet.classList.add("show");
     document.body.style.overflow="hidden";
@@ -470,37 +570,179 @@
   document.getElementById("sheet-close").addEventListener("click",closeSheet);
   backdrop.addEventListener("click",closeSheet);
 
-  /* YouTube oEmbed preview */
-  var ytTimer=null;
-  document.getElementById("sheet-yt").addEventListener("input",function(){
-    var url=this.value.trim();
-    clearTimeout(ytTimer);
-    var box=document.getElementById("sheet-yt-preview");
-    if(!/youtu\.?be/.test(url)){box.classList.remove("show");return;}
-    ytTimer=setTimeout(function(){
+  /* ---------- Music URL → title double-check (May, 13 Dec) ----------
+     Any music URL is accepted (YouTube, Drive, other https). The title is
+     pulled from the URL where possible; changing the URL clears the old
+     title immediately so a stale title can never be saved with a new link.
+     Save stays disabled until the shown title is confirmed correct. */
+  var urlInput=document.getElementById("sheet-url");
+  var songInput=document.getElementById("sheet-song");
+  var confirmCard=document.getElementById("sheet-confirm");
+  var confirmCheck=document.getElementById("sheet-confirm-check");
+  var urlState={url:"",kind:"none",fetchedTitle:"",fetchedFor:"",fetchFailed:false,fetching:false};
+  var urlTimer=null;
+
+  function classifyUrl(u){
+    if(!u) return "none";
+    if(/(youtube\.com|youtu\.be|music\.youtube\.com)/i.test(u)) return "youtube";
+    if(/^https?:\/\/\S+\.\S+/i.test(u)) return "other";
+    return "invalid";
+  }
+  function resetUrlState(){
+    urlState={url:"",kind:"none",fetchedTitle:"",fetchedFor:"",fetchFailed:false,fetching:false};
+    confirmCheck.checked=false;
+    confirmCard.classList.remove("show","warn");
+  }
+  function showConfirmCard(){
+    var thumb=document.getElementById("confirm-thumb");
+    var kicker=document.getElementById("confirm-kicker");
+    var titleEl=document.getElementById("confirm-title");
+    var note=document.getElementById("confirm-note");
+    var useBtn=document.getElementById("confirm-use");
+    confirmCard.classList.remove("warn");
+    useBtn.classList.add("hidden");
+    if(urlState.kind==="none"||urlState.kind==="invalid"){
+      confirmCard.classList.remove("show"); return;
+    }
+    confirmCard.classList.add("show");
+    if(urlState.fetching){
+      thumb.classList.add("hidden");
+      kicker.textContent="ခေါင်းစဉ် စစ်နေပါတယ် · CHECKING LINK…";
+      titleEl.textContent=urlState.url;
+      note.textContent="";
+      return;
+    }
+    if(urlState.kind==="youtube"&&urlState.fetchedTitle){
+      thumb.src=urlState.thumb||"";
+      thumb.classList.toggle("hidden",!urlState.thumb);
+      kicker.textContent="LINK က ခေါင်းစဉ် · TITLE FROM LINK";
+      titleEl.textContent=urlState.fetchedTitle;
+      if(songInput.value.trim()&&songInput.value.trim()!==urlState.fetchedTitle){
+        confirmCard.classList.add("warn");
+        note.textContent="⚠ ရေးထားတဲ့ ခေါင်းစဉ်နဲ့ link ခေါင်းစဉ် မတူပါဘူး — မှန်တာကို ရွေးပြီး အတည်ပြုပါနော်";
+        useBtn.classList.remove("hidden");
+      }else{
+        note.textContent="ဒီခေါင်းစဉ် မှန်ရင် အောက်မှာ အတည်ပြုပေးပါနော်";
+      }
+      return;
+    }
+    /* Drive / other link, or YouTube title could not be fetched */
+    thumb.classList.add("hidden");
+    kicker.textContent=urlState.kind==="youtube"
+      ?"ခေါင်းစဉ် အလိုအလျောက် မရပါ · TITLE NOT FETCHED"
+      :"LINK ထည့်ပြီးပြီ · LINK ADDED";
+    titleEl.textContent=urlState.url;
+    note.textContent="သီချင်းခေါင်းစဉ်ကို ကိုယ်တိုင်ရေးပြီး မှန်ကြောင်း အတည်ပြုပေးပါနော်";
+  }
+  function handleUrl(url,keepTitle){
+    var kind=classifyUrl(url);
+    urlState={url:url,kind:kind,fetchedTitle:"",fetchedFor:"",fetchFailed:false,
+      fetching:kind==="youtube",thumb:""};
+    confirmCheck.checked=false;
+    if(kind==="youtube"){
+      showConfirmCard(); validateSheet();
       fetch("https://www.youtube.com/oembed?format=json&url="+encodeURIComponent(url))
         .then(function(r){if(!r.ok)throw new Error("oembed");return r.json();})
         .then(function(j){
-          box.querySelector("img").src=j.thumbnail_url||"";
-          box.querySelector("p").textContent=j.title||"";
-          box.classList.add("show");
-          var song=document.getElementById("sheet-song");
-          if(!song.value.trim()&&j.title) song.value=j.title;
+          if(urlState.url!==url)return; /* link changed again — ignore stale fetch */
+          urlState.fetching=false;
+          urlState.fetchedTitle=j.title||"";
+          urlState.fetchedFor=url;
+          urlState.thumb=j.thumbnail_url||"";
+          if(!keepTitle&&j.title) songInput.value=j.title;
+          showConfirmCard(); validateSheet();
         })
-        .catch(function(){box.classList.remove("show");});
-    },450);
+        .catch(function(){
+          if(urlState.url!==url)return;
+          urlState.fetching=false; urlState.fetchFailed=true;
+          showConfirmCard(); validateSheet();
+        });
+    }else{
+      showConfirmCard(); validateSheet();
+    }
+  }
+  urlInput.addEventListener("input",function(){
+    var url=this.value.trim();
+    clearTimeout(urlTimer);
+    if(url===urlState.url){validateSheet();return;}
+    /* URL changed → previous title is stale. Clear it now, before anything
+       can be saved with the wrong name attached. */
+    songInput.value="";
+    Array.prototype.forEach.call(document.querySelectorAll(".pick-row"),function(r){
+      r.classList.remove("selected");});
+    if(!url){resetUrlState();validateSheet();return;}
+    urlTimer=setTimeout(function(){handleUrl(url,false);},400);
+    /* Block Save during the debounce gap too */
+    urlState={url:url,kind:classifyUrl(url),fetchedTitle:"",fetchedFor:"",
+      fetchFailed:false,fetching:true,thumb:""};
+    confirmCheck.checked=false;
+    showConfirmCard(); validateSheet();
+  });
+  songInput.addEventListener("input",function(){
+    /* Editing the title after confirming means it must be re-confirmed */
+    if(confirmCheck.checked) confirmCheck.checked=false;
+    showConfirmCard();
+    validateSheet();
+  });
+  confirmCheck.addEventListener("change",validateSheet);
+  document.getElementById("confirm-use").addEventListener("click",function(){
+    if(urlState.fetchedTitle){
+      songInput.value=urlState.fetchedTitle;
+      confirmCheck.checked=false;
+      showConfirmCard(); validateSheet();
+    }
   });
 
-  document.getElementById("sheet-save").addEventListener("click",function(){
-    if(sheetIndex<0)return;
-    var title=document.getElementById("sheet-song").value.trim();
-    var yt=document.getElementById("sheet-yt").value.trim();
-    var note=document.getElementById("sheet-note").value.trim();
-    if(!title&&!yt){
-      showSheetMsg("သီချင်းတစ်ပုဒ် ရွေးပေးပါနော် — ဒါမှမဟုတ် YouTube link ထည့်ပေးပါ။",true);
-      return;
+  /* ---------- Start-at minute:second stepper ---------- */
+  function clampTime(){
+    var min=document.getElementById("sheet-min"), sec=document.getElementById("sheet-sec");
+    var m=Math.max(0,Math.min(59,parseInt(min.value,10)||0));
+    var s2=Math.max(0,Math.min(59,parseInt(sec.value,10)||0));
+    min.value=m; sec.value=s2;
+    document.getElementById("sheet-time-hint").textContent=(m===0&&s2===0)
+      ?"0:00 ဆိုရင် အစကနေ စဖွင့်မယ် · 0:00 = from the start"
+      :m+":"+(s2<10?"0":"")+s2+" ကနေ စဖွင့်မယ် · starts at "+m+":"+(s2<10?"0":"")+s2;
+    return m*60+s2;
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("[data-step]"),function(btn){
+    btn.addEventListener("click",function(){
+      var parts=btn.getAttribute("data-step").split(":");
+      var input=document.getElementById(parts[0]==="min"?"sheet-min":"sheet-sec");
+      input.value=(parseInt(input.value,10)||0)+parseInt(parts[1],10);
+      clampTime();
+    });
+  });
+  ["sheet-min","sheet-sec"].forEach(function(id){
+    document.getElementById(id).addEventListener("change",clampTime);
+  });
+
+  /* Save gating: title required; with a URL, title must be confirmed */
+  function validateSheet(){
+    var title=songInput.value.trim();
+    var url=urlInput.value.trim();
+    var kind=classifyUrl(url);
+    var ok=!!title;
+    var reason="";
+    if(!title) reason="သီချင်းတစ်ပုဒ် ရွေးပါ — ဒါမှမဟုတ် link ထည့်ပါနော်";
+    if(url){
+      if(kind==="invalid"){ok=false;reason="link ပုံစံ မမှန်သေးပါဘူး — https:// နဲ့ စတဲ့ link ထည့်ပါနော်";}
+      else if(urlState.fetching){ok=false;reason="link ခေါင်းစဉ် စစ်နေပါတယ်…";}
+      else if(!confirmCheck.checked){ok=false;reason="ခေါင်းစဉ် မှန်ကြောင်း အတည်ပြုပြီးမှ Save ရပါမယ်";}
     }
-    pending[sheetIndex]={title:title||yt,yt:yt,note:note};
+    var btn=document.getElementById("sheet-save");
+    btn.disabled=!ok;
+    if(!ok&&sheetIndex>=0) showSheetMsg(reason,false); else hideSheetMsg();
+    return ok;
+  }
+
+  document.getElementById("sheet-save").addEventListener("click",function(){
+    if(sheetIndex<0||!validateSheet())return;
+    pending[sheetIndex]={
+      title:songInput.value.trim(),
+      yt:urlInput.value.trim(),
+      startSec:clampTime(),
+      note:document.getElementById("sheet-note").value.trim()
+    };
     closeSheet();
     render();
   });
@@ -518,9 +760,14 @@
     var btn=this; btn.disabled=true; btn.textContent="ပို့နေပါတယ်…";
     var sends=keys.map(function(k){
       var i=parseInt(k,10), s=SCENES[i], p=pending[k];
+      var startNote=p.startSec
+        ?"開始タイミング: "+Math.floor(p.startSec/60)+":"
+          +((p.startSec%60)<10?"0":"")+(p.startSec%60)+" から":"";
       var body=new URLSearchParams({
         couple:COUPLE, scene:s[2], song_title:p.title,
-        youtube_url:p.yt, note:p.note, cue_id:String(s[0])
+        youtube_url:p.yt,
+        note:[startNote,p.note].filter(Boolean).join(" · "),
+        cue_id:String(s[0])
       });
       return fetch(APPS_SCRIPT_ENDPOINT,{method:"POST",mode:"no-cors",body:body});
     });
