@@ -209,7 +209,13 @@
   .note-fold{margin-top:var(--sp-8)}
   .note-fold summary{font-size:var(--fs-14);color:var(--muted);cursor:pointer;min-height:44px;
     display:flex;align-items:center}
-  .sheet-save{width:100%;min-height:52px;margin-top:var(--sp-16);border:0;border-radius:7px;
+  .sheet-actions{display:flex;gap:var(--sp-8);margin-top:var(--sp-16)}
+  .sheet-omakase{flex:0 0 auto;min-height:52px;padding:0 var(--sp-16);border-radius:7px;
+    border:1.5px dotted var(--gold);background:transparent;color:var(--muted);
+    font-size:var(--fs-14);font-weight:700}
+  .sheet-omakase.hidden{display:none}
+  .sheet-omakase:active{background:var(--gold-soft)}
+  .sheet-save{flex:1;width:100%;min-height:52px;border:0;border-radius:7px;
     background:var(--ink);color:#F7F0E1;font-size:var(--fs-16);font-weight:700;
     transition:opacity .18s ease,background .18s ease}
   .sheet-save:disabled{background:#D8CDB6;color:#8A7D6B;cursor:not-allowed}
@@ -314,7 +320,11 @@
         <input id="sheet-note" type="text" autocomplete="off" placeholder="ဥပမာ — chorus ကနေ စဖွင့်ပေးပါ" />
       </div>
     </details>
-    <button type="button" class="sheet-save" id="sheet-save" disabled>Save</button>
+    <div class="sheet-actions">
+      <button type="button" class="sheet-omakase hidden" id="sheet-omakase"
+        aria-label="お任せに戻す — ရွေးထားတာ ဖျက်ပြီး Amoré ကို အပ်မယ်">↩ お任せ</button>
+      <button type="button" class="sheet-save" id="sheet-save" disabled>Save</button>
+    </div>
     <p class="sheet-msg" id="sheet-msg"></p>
   </div>
 </section>
@@ -408,6 +418,7 @@
      amore   = song configured by Amoré team, not the client (muted, no ✓/⭐)
      omakase = no song yet, Amoré will arrange (muted pill) */
   function stateOf(i){
+    if(pending[i]&&pending[i].omakase) return "omakase";
     if(pending[i]) return "pending";
     var hasSong=SCENES[i][3]!==PLACEHOLDER_TITLE;
     if(hasSong&&SCENES[i][4]) return "client";
@@ -426,14 +437,16 @@
       return '<span class="icon-chip client-ic" role="img" aria-label="သင်ရွေးထားတာ" title="သင်ရွေးထားတာ">⭐</span>'+title;
     if(st==="amore")
       return '<span class="icon-chip amore-ic" role="img" aria-label="Amoré စီစဉ်ထားတာ" title="Amoré စီစဉ်ထားတာ">🎧</span><span class="song-muted">'+title+'</span>';
-    return '<span class="omakase-pill">お任せ</span>';
+    return ((pending[i]&&pending[i].omakase)
+      ? '<span class="icon-chip pending-ic" role="img" aria-label="မပို့ရသေး" title="မပို့ရသေး"><span class="amber-dot"></span></span>' : "")
+      + '<span class="omakase-pill">お任せ</span>';
   }
   function displayTitle(i){
     if(pending[i]) return pending[i].title||"link ထည့်ထားပြီး";
     return SCENES[i][3];
   }
   function displayYt(i){
-    if(pending[i]&&pending[i].yt) return pending[i].yt;
+    if(pending[i]) return pending[i].yt||"";
     return SCENES[i][5];
   }
   function mainIndexes(){
@@ -568,6 +581,7 @@
     document.getElementById("sheet-url").value=existingUrl||"";
     resetUrlState();
     if(existingUrl) handleUrl(existingUrl);
+    document.getElementById("sheet-omakase").classList.toggle("hidden",!isChosen(i));
     hideSheetMsg();
     validateSheet();
     backdrop.classList.add("show");
@@ -731,6 +745,23 @@
     render();
   });
 
+  /* ↩ お任せ — clear the client's pick, back to default (May, 13 Dec).
+     If the pick only exists as an unsent pending change on an originally
+     お任せ scene, just drop it. If the pack has a client ⭐, record an
+     omakase pending change so the submission tells sync to clear ⭐. */
+  document.getElementById("sheet-omakase").addEventListener("click",function(){
+    if(sheetIndex<0)return;
+    var i=sheetIndex;
+    var originallyClient=SCENES[i][3]!==PLACEHOLDER_TITLE&&!!SCENES[i][4];
+    if(originallyClient){
+      pending[i]={title:"",yt:"",startSec:0,note:"",omakase:true};
+    }else{
+      delete pending[i];
+    }
+    closeSheet();
+    render();
+  });
+
   /* ---------- Send pending ---------- */
   document.getElementById("save-bar-btn").addEventListener("click",function(){
     var msg=document.getElementById("save-bar-msg");
@@ -750,7 +781,8 @@
       var body=new URLSearchParams({
         couple:COUPLE, scene:s[2], song_title:p.title,
         youtube_url:p.yt,
-        note:[startNote,p.note].filter(Boolean).join(" · "),
+        note:[p.omakase?"お任せに戻す · clear client pick":"",startNote,p.note]
+          .filter(Boolean).join(" · "),
         cue_id:String(s[0])
       });
       return fetch(APPS_SCRIPT_ENDPOINT,{method:"POST",mode:"no-cors",body:body});
@@ -758,9 +790,15 @@
     Promise.all(sends).then(function(){
       keys.forEach(function(k){
         var i=parseInt(k,10);
-        SCENES[i][3]=pending[k].title||"link ထည့်ထားပြီး";
-        if(pending[k].yt)SCENES[i][5]=pending[k].yt;
-        SCENES[i][4]=true;
+        if(pending[k].omakase){
+          SCENES[i][3]=PLACEHOLDER_TITLE;
+          SCENES[i][5]="";
+          SCENES[i][4]=false;
+        }else{
+          SCENES[i][3]=pending[k].title||"link ထည့်ထားပြီး";
+          if(pending[k].yt)SCENES[i][5]=pending[k].yt;
+          SCENES[i][4]=true;
+        }
         delete pending[k];
       });
       btn.disabled=false; btn.textContent="ပို့မယ် · Send";
