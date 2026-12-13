@@ -145,6 +145,25 @@
   .save-bar-msg{max-width:680px;margin:var(--sp-8) auto 0;font-size:var(--fs-12);color:var(--muted);display:none}
   .save-bar-msg.show{display:block}
 
+  .save-bar-text{background:none;border:0;text-align:left;cursor:pointer;color:inherit;
+    font:inherit;min-height:44px;padding:0 var(--sp-8)}
+  .save-bar-text:active{transform:scale(.97)}
+  .review-item{display:flex;align-items:center;gap:var(--sp-12);padding:var(--sp-8) 0;
+    border-bottom:1px solid var(--line)}
+  .review-item:last-child{border-bottom:0}
+  .review-char{width:52px;height:52px;border-radius:14px;object-fit:cover;flex:0 0 auto;
+    box-shadow:0 5px 14px rgba(176,141,87,.28)}
+  .review-info{flex:1;min-width:0}
+  .review-scene{font-size:var(--fs-14);font-weight:700;margin:0}
+  .review-song{font-size:var(--fs-12);color:var(--muted);margin:2px 0 0;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .review-time{font-size:var(--fs-12);color:var(--gold);font-weight:700}
+  .review-edit,.review-remove{min-width:44px;min-height:44px;border-radius:50%;
+    border:1px solid var(--line);background:var(--paper);font-size:16px;cursor:pointer;flex:0 0 auto}
+  .review-edit:active,.review-remove:active{transform:scale(.94)}
+  .review-send{width:100%;margin-top:var(--sp-16);min-height:52px;font-size:var(--fs-16)}
+  .review-empty{text-align:center;color:var(--muted);padding:var(--sp-24) 0}
+
   /* ---------- Bottom sheet ---------- */
   .backdrop{position:fixed;inset:0;z-index:40;background:rgba(43,38,34,.45);display:none}
   .backdrop.show{display:block}
@@ -363,7 +382,7 @@
 
 <div class="save-bar" id="save-bar">
   <div class="save-bar-inner">
-    <span class="save-bar-text" id="save-bar-text"></span>
+    <button type="button" class="save-bar-text" id="save-bar-text" aria-label="ရွေးထားတာတွေ ကြည့်ရန်"></button>
     <button type="button" class="primary-btn fill" id="save-bar-btn">ပို့မယ် · Send</button>
   </div>
   <p class="save-bar-msg" id="save-bar-msg"></p>
@@ -429,6 +448,23 @@
       <button type="button" class="sheet-save" id="sheet-save" disabled>Save</button>
     </div>
     <p class="sheet-msg" id="sheet-msg"></p>
+  </div>
+</section>
+
+<section class="sheet" id="review-sheet" role="dialog" aria-modal="true" aria-labelledby="review-title">
+  <div class="sheet-inner">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title" id="review-title">● <span id="review-count">0</span></h2>
+        <p class="sheet-jp">မပို့ရသေးတဲ့ ရွေးချယ်မှုများ</p>
+      </div>
+      <button type="button" class="sheet-close" id="review-close" aria-label="ပိတ်ရန်">✕</button>
+    </div>
+    <div id="review-list"></div>
+    <p class="review-empty hidden" id="review-empty">● 0 — ရွေးထားတာ မရှိသေးပါ</p>
+    <button type="button" class="primary-btn fill review-send" id="review-send">ပို့မယ် · Send</button>
+    <p class="sheet-msg" id="review-msg"></p>
   </div>
 </section>
 
@@ -572,7 +608,7 @@
       actions=(yt?'<a class="play-btn small" data-preview href="'+esc(yt)+'" target="_blank" rel="noopener noreferrer" aria-label="နားထောင်ရန်">▶</a>':"")
         +'<span class="row-chev" aria-hidden="true">›</span>';
     }
-    var openAttrs=main?"":' data-open="'+i+'" role="button" tabindex="0" aria-label="'+esc(s[1])+' သီချင်းပြောင်းရန်"';
+    var openAttrs=(!main||st==="pending")?' data-open="'+i+'" role="button" tabindex="0" aria-label="'+esc(s[1])+' သီချင်းပြောင်းရန်"':"";
     return '<section class="scene-row'+cls+'" id="row-'+i+'" style="--h:'+((i*47)%360)+'"'+openAttrs+'>'
       +'<img class="scene-char" src="'+CHARS[s[0]]+'" alt="" loading="lazy" />'
       +'<div class="scene-info">'
@@ -619,6 +655,7 @@
     Array.prototype.forEach.call(document.querySelectorAll("[data-open]"),function(el){
       el.addEventListener("click",function(e){
         if(e.target.closest&&e.target.closest("[data-preview]"))return;
+        if(e.target.closest&&e.target.closest("button")&&el.classList.contains("main"))return;
         openSheet(parseInt(el.getAttribute("data-open"),10));
       });
       el.addEventListener("keydown",function(e){
@@ -707,7 +744,7 @@
     m.className="sheet-msg show"+(isErr?" err":""); m.textContent=text;
   }
   document.getElementById("sheet-close").addEventListener("click",closeSheet);
-  backdrop.addEventListener("click",function(){closeSheet();closeInfo();});
+  backdrop.addEventListener("click",function(){closeSheet();closeInfo();closeReview();});
   var infoSheet=document.getElementById("info-sheet");
   function openInfo(){
     backdrop.classList.add("show");
@@ -866,9 +903,58 @@
     render();
   });
 
+  /* ---------- Review sheet (pending picks cart) ---------- */
+  var reviewSheet=document.getElementById("review-sheet");
+  function fmtTime(sec){return Math.floor(sec/60)+":"+((sec%60)<10?"0":"")+(sec%60);}
+  function renderReview(){
+    var keys=Object.keys(pending).map(Number).sort(function(a,b){return a-b;});
+    document.getElementById("review-count").textContent=keys.length;
+    document.getElementById("review-empty").classList.toggle("hidden",keys.length>0);
+    document.getElementById("review-send").style.display=keys.length?"":"none";
+    document.getElementById("review-list").innerHTML=keys.map(function(i){
+      var s=SCENES[i],p=pending[i];
+      var song=p.omakase?"↩ お任せ":esc(p.title||p.yt||"link ထည့်ထားပြီး");
+      var time=(!p.omakase&&p.startSec)?' <span class="review-time">⏱ '+fmtTime(p.startSec)+'</span>':"";
+      return '<div class="review-item">'
+        +'<img class="review-char" src="'+CHARS[s[0]]+'" alt="" />'
+        +'<div class="review-info"><p class="review-scene">'+esc(s[1])+(s[6]?' 🎵':"")+'</p>'
+        +'<p class="review-song"><span class="amber-dot"></span> '+song+time+'</p></div>'
+        +'<button type="button" class="review-edit" data-review-edit="'+i+'" aria-label="ပြင်ရန်">✏️</button>'
+        +'<button type="button" class="review-remove" data-review-remove="'+i+'" aria-label="ဖျက်ရန်">✕</button>'
+        +'</div>';
+    }).join("");
+    Array.prototype.forEach.call(document.querySelectorAll("[data-review-remove]"),function(b){
+      b.addEventListener("click",function(){
+        delete pending[parseInt(b.getAttribute("data-review-remove"),10)];
+        render();renderReview();
+      });
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-review-edit]"),function(b){
+      b.addEventListener("click",function(){
+        closeReview();
+        openSheet(parseInt(b.getAttribute("data-review-edit"),10));
+      });
+    });
+  }
+  function openReview(){
+    renderReview();
+    backdrop.classList.add("show");
+    reviewSheet.classList.add("show");
+    document.body.style.overflow="hidden";
+  }
+  function closeReview(){
+    reviewSheet.classList.remove("show");
+    if(!sheet.classList.contains("show")&&!infoSheet.classList.contains("show")){
+      backdrop.classList.remove("show");document.body.style.overflow="";}
+  }
+  document.getElementById("save-bar-text").addEventListener("click",openReview);
+  document.getElementById("review-close").addEventListener("click",closeReview);
+  document.getElementById("review-send").addEventListener("click",function(){
+    sendPending(document.getElementById("review-msg"),this);
+  });
+
   /* ---------- Send pending ---------- */
-  document.getElementById("save-bar-btn").addEventListener("click",function(){
-    var msg=document.getElementById("save-bar-msg");
+  function sendPending(msg,btn){
     var keys=Object.keys(pending);
     if(!keys.length)return;
     if(!APPS_SCRIPT_ENDPOINT){
@@ -876,7 +962,7 @@
       msg.classList.add("show");
       return;
     }
-    var btn=this; btn.disabled=true; btn.textContent="ပို့နေပါတယ်…";
+    btn.disabled=true; btn.textContent="ပို့နေပါတယ်…";
     var sends=keys.map(function(k){
       var i=parseInt(k,10), s=SCENES[i], p=pending[k];
       var startNote=p.startSec
@@ -907,12 +993,16 @@
       });
       btn.disabled=false; btn.textContent="ပို့မယ် · Send";
       msg.classList.remove("show");
+      closeReview();
       render();
     }).catch(function(){
       btn.disabled=false; btn.textContent="ပို့မယ် · Send";
       msg.textContent="ပို့လို့ မရသေးပါဘူး — internet စစ်ပြီး ထပ်နှိပ်ကြည့်ပါနော်။";
       msg.classList.add("show");
     });
+  }
+  document.getElementById("save-bar-btn").addEventListener("click",function(){
+    sendPending(document.getElementById("save-bar-msg"),this);
   });
 
   /* ---------- Lock ---------- */
