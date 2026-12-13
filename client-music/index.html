@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="my">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Amoré — Wedding Music</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+Myanmar:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #fdf6f7;
+        --card: #ffffff;
+        --ink: #40262e;
+        --muted: #8a6a72;
+        --rose: #c14f6d;
+        --rose-deep: #a53a56;
+        --rose-soft: #fbe9ee;
+        --line: #f0d7dd;
+        --gold: #b8860b;
+        --ok: #1e7a46;
+        --ok-soft: #e6f4ec;
+        --warn: #9a5b00;
+        --warn-soft: #fdf1dc;
+        --radius: 14px;
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans Myanmar", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 15px;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button, input { font: inherit; }
+      button { cursor: pointer; }
+      .wrap { max-width: 760px; margin: 0 auto; padding: 14px 14px 40px; }
+
+      /* ---------- Lock screen ---------- */
+      .lock {
+        min-height: calc(100dvh - 54px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px 4px;
+      }
+      .lock-card {
+        width: 100%;
+        max-width: 420px;
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        padding: 28px 22px 24px;
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(165, 58, 86, 0.08);
+      }
+      .brand {
+        font-size: 12px;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--rose);
+        font-weight: 700;
+        margin: 0 0 6px;
+      }
+      .lock-card h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 34px;
+        font-weight: 600;
+        margin: 0 0 4px;
+        line-height: 1.15;
+      }
+      .lock-sub { color: var(--muted); margin: 0 0 20px; font-size: 14px; }
+      .notes { color: var(--rose); font-size: 18px; letter-spacing: 0.5em; margin-bottom: 10px; }
+      .field { text-align: left; margin-bottom: 12px; }
+      .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
+      .field label .en { color: var(--muted); font-weight: 500; }
+      .field input {
+        width: 100%;
+        min-height: 50px;
+        padding: 10px 14px;
+        border: 1.5px solid var(--line);
+        border-radius: 12px;
+        background: #fffafb;
+        color: var(--ink);
+        font-size: 16px;
+      }
+      .field input:focus { outline: 2px solid var(--rose); outline-offset: 1px; border-color: var(--rose); }
+      .unlock-btn {
+        width: 100%;
+        min-height: 54px;
+        margin-top: 6px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--rose);
+        color: #fff;
+        font-size: 16px;
+        font-weight: 700;
+      }
+      .unlock-btn:active { background: var(--rose-deep); }
+      .lock-error {
+        display: none;
+        margin: 14px 0 0;
+        padding: 10px 12px;
+        border-radius: 10px;
+        background: var(--warn-soft);
+        color: var(--warn);
+        font-size: 14px;
+      }
+      .lock-error.show { display: block; }
+      .shake { animation: shake 0.35s ease; }
+      @keyframes shake {
+        0%, 100% { transform: translateX(0); }
+        25% { transform: translateX(-6px); }
+        75% { transform: translateX(6px); }
+      }
+      @media (prefers-reduced-motion: reduce) { .shake { animation: none; } }
+
+      /* ---------- Header ---------- */
+      .head { text-align: center; padding: 10px 0 4px; }
+      .head h1 {
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(28px, 7vw, 40px);
+        font-weight: 600;
+        margin: 2px 0 2px;
+        line-height: 1.15;
+      }
+      .head .date { color: var(--rose-deep); font-weight: 600; margin: 0; font-size: 15px; }
+      .head .venue { color: var(--muted); margin: 0; font-size: 13px; }
+      .intro {
+        background: var(--rose-soft);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 10px 14px;
+        margin: 14px 0 10px;
+        font-size: 14px;
+      }
+      .intro p { margin: 0 0 4px; }
+      .intro p:last-child { margin-bottom: 0; }
+      .summary {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 0 0 14px;
+      }
+      .chip {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .notice {
+        display: none;
+        background: var(--warn-soft);
+        color: var(--warn);
+        border-radius: var(--radius);
+        padding: 10px 14px;
+        margin: 0 0 14px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .notice.show { display: block; }
+
+      /* ---------- Scene rows ---------- */
+      .scene {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        margin-bottom: 10px;
+      }
+      .scene-top {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .scene-num {
+        flex: 0 0 auto;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--rose-soft);
+        color: var(--rose-deep);
+        font-size: 12px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transform: translateY(4px);
+      }
+      .scene-name { font-weight: 700; font-size: 16px; margin: 0; }
+      .current {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        margin: 4px 0 10px 32px;
+      }
+      .song { margin: 0; font-size: 14.5px; }
+      .song.omakase { color: var(--muted); }
+      .preview {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: var(--rose-soft);
+        color: var(--rose-deep);
+        font-weight: 700;
+        font-size: 13.5px;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .preview:active { background: var(--line); }
+      .choice { margin-left: 32px; }
+      .choice-grid { display: grid; grid-template-columns: 1fr; gap: 8px; }
+      @media (min-width: 620px) {
+        .choice-grid { grid-template-columns: 1fr 1fr; }
+        .choice-grid .wide { grid-column: 1 / -1; }
+      }
+      @media (max-width: 420px) {
+        .current, .choice { margin-left: 0; }
+      }
+      .choice .field { margin-bottom: 0; }
+      .choice .field label { font-size: 12.5px; }
+      .choice .field input {
+        min-height: 46px;
+        padding: 8px 12px;
+        font-size: 15px;
+        border-radius: 10px;
+      }
+      .save-row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 10px;
+        flex-wrap: wrap;
+      }
+      .save-btn {
+        min-height: 48px;
+        padding: 8px 26px;
+        border: 0;
+        border-radius: 999px;
+        background: var(--rose);
+        color: #fff;
+        font-weight: 700;
+        font-size: 15px;
+      }
+      .save-btn:active { background: var(--rose-deep); }
+      .save-btn:disabled { opacity: 0.55; cursor: default; }
+      .status { font-size: 13.5px; font-weight: 600; margin: 0; }
+      .status.ok { color: var(--ok); }
+      .status.warn { color: var(--warn); }
+      .status.err { color: #b3261e; }
+      .foot {
+        text-align: center;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 22px;
+      }
+      .hidden { display: none !important; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <!-- Lock screen: content below is built only after a correct unlock. -->
+      <section id="lock" class="lock" aria-label="Lock screen">
+        <form class="lock-card" id="lock-form" novalidate>
+          <p class="brand">Amoré Wedding Tokyo</p>
+          <div class="notes" aria-hidden="true">♪ ♡ ♪</div>
+          <h1>Wedding Music</h1>
+          <p class="lock-sub">ပွဲသီချင်းစာရင်း ကြည့်ဖို့ wedding date နဲ့ initials ထည့်ပါနော်</p>
+          <div class="field">
+            <label for="lock-date">Wedding date <span class="en">(YYYYMMDD)</span></label>
+            <input id="lock-date" name="wedding-date" type="text" inputmode="numeric"
+                   autocomplete="off" placeholder="YYYYMMDD" />
+          </div>
+          <div class="field">
+            <label for="lock-initials">Initials <span class="en">(groom + bride)</span></label>
+            <input id="lock-initials" name="initials" type="text"
+                   autocomplete="off" autocapitalize="characters" placeholder="Initials" />
+          </div>
+          <button class="unlock-btn" type="submit">ဖွင့်ရန် · Open</button>
+          <p class="lock-error" id="lock-error" role="alert">
+            မမှန်သေးပါဘူး — ပြန်စစ်ပြီး ထည့်ကြည့်ပါနော်<br />
+            Please check and try again.
+          </p>
+        </form>
+      </section>
+
+      <main id="content" class="hidden"></main>
+    </div>
+
+    <script>
+      /* Apps Script bridge endpoint (doPost appends to bridge sheet).
+         While empty, Save shows an honest "not ready yet" message. */
+      var ENDPOINT_URL = "";
+
+      var COUPLE = "Kyaw Soe Han & May Phyu Sin";
+      var WEDDING_DATE_LABEL = "12 December 2026";
+      var VENUE_LABEL = "East Gallery 6F";
+      var PLACEHOLDER_TITLE = "(သီချင်း plan မှာ မပါ)";
+      var OMAKASE_LABEL = "お任せ · မရွေးရသေး";
+
+      /* scene | current title | starred | YouTube preview */
+      var SCENES = [
+        ["受付開始", "(သီချင်း plan မှာ မပါ)", false, "", 41],
+        ["プロフィールムービー", "Profile Video", true, "", 42],
+        ["新郎新婦入場", "I Like Me Better – Piano Cover (Lauv)", true, "https://youtu.be/2YUW1a7g1Ms", 43],
+        ["Welcome Speech", "A Thousand Years – Live with Orchestra", true, "https://youtu.be/1SPP-nIbmu4", 44],
+        ["指輪交換", "(သီချင်း plan မှာ မပါ)", false, "", 45],
+        ["Love Speech", "Wildest Dreams – Duomo (Bridgerton)", true, "https://youtu.be/gn7HgzOEdHU", 46],
+        ["Marriage Certificate", "(သီချင်း plan မှာ မပါ)", false, "", 47],
+        ["祝い話", "(သီချင်း plan မှာ မပါ)", false, "", 48],
+        ["乾杯", "(သီချင်း plan မှာ မပါ)", false, "", 49],
+        ["写真タイム・食事START", "(သီချင်း plan မှာ မပါ)", false, "", 50],
+        ["新郎 友人スピーチ", "Beautiful in White x Canon in D – Piano Cover", true, "https://youtu.be/tX73H2FRcK8", 51],
+        ["新婦 友人スピーチ ①", "(သီချင်း plan မှာ မပါ)", false, "", 52],
+        ["新婦 友人スピーチ ②", "(သီချင်း plan မှာ မပါ)", false, "", 53],
+        ["ゲームタイム", "(သီချင်း plan မှာ မပါ)", false, "", 54],
+        ["ブーケトス", "A Sky Full Of Stars – Coldplay", true, "https://youtu.be/OT5msu-dap8", 55],
+        ["全員集合写真", "(သီချင်း plan မှာ မပါ)", false, "", 56],
+        ["Close Speech", "(သီချင်း plan မှာ မပါ)", false, "", 57],
+        ["新郎新婦退場", "A Sky Full Of Stars – Coldplay (Lyrics)", true, "https://youtu.be/NDonh28AY3I", 58],
+        ["ご送賓", "(သီချင်း plan မှာ မပါ)", false, "", 59],
+        ["送賓終了", "Wildest Dreams – Duomo (Bridgerton)", true, "https://youtu.be/gn7HgzOEdHU", 60],
+        ["新郎新婦退官", "像晴天像雨天 – 汪苏泷 (Silence Wang)", true, "https://youtu.be/YvMVSdjvI8g", 61]
+      ];
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      function buildContent() {
+        var starred = SCENES.filter(function (s) { return s[2]; }).length;
+        var html = "";
+        html += '<header class="head">'
+          + '<p class="brand">Amoré Wedding Tokyo</p>'
+          + "<h1>" + esc(COUPLE) + "</h1>"
+          + '<p class="date">♡ ' + esc(WEDDING_DATE_LABEL) + "</p>"
+          + '<p class="venue">' + esc(VENUE_LABEL) + "</p>"
+          + "</header>";
+
+        html += '<div class="intro">'
+          + "<p>Scene တိုင်းအတွက် အခုရွေးထားတဲ့ သီချင်းကို ပြထားပါတယ်။ ပြောင်းချင်ရင် YouTube link နဲ့ သီချင်းခေါင်းစဉ် ထည့်ပြီး <strong>Save</strong> နှိပ်ပါနော်။</p>"
+          + "<p><strong>ပြောင်းရွေးလို့ရတယ်, နောက်ဆုံးပို့တာကို ယူမယ်</strong> — စိတ်ပြောင်းရင် ထပ်ပို့လို့ ရပါတယ်။</p>"
+          + "</div>";
+
+        html += '<div class="summary">'
+          + '<span class="chip">⭐ ရွေးထားပြီးသား ' + starred + " / " + SCENES.length + "</span>"
+          + '<span class="chip">' + esc(OMAKASE_LABEL) + " " + (SCENES.length - starred) + "</span>"
+          + "</div>";
+
+        if (!ENDPOINT_URL) {
+          html += '<p class="notice show">ပို့တဲ့စနစ် ပြင်ဆင်နေတုန်းပါ — Save နှိပ်လို့ ရသေးမှာ မဟုတ်ပါဘူး၊ ခဏစောင့်ပေးပါနော်။</p>';
+        }
+
+        SCENES.forEach(function (s, i) {
+          var scene = s[0], title = s[1], star = s[2], yt = s[3], cueId = s[4];
+          var isOmakase = title === PLACEHOLDER_TITLE;
+          var shown = isOmakase ? OMAKASE_LABEL : title;
+          html += '<section class="scene" data-scene="' + esc(scene) + '">'
+            + '<div class="scene-top"><span class="scene-num">' + (i + 1) + '</span>'
+            + '<h2 class="scene-name">' + esc(scene) + "</h2></div>"
+            + '<div class="current"><p class="song' + (isOmakase ? " omakase" : "") + '">'
+            + (star ? "⭐ " : "") + esc(shown) + "</p>"
+            + (yt ? '<a class="preview" href="' + esc(yt) + '" target="_blank" rel="noopener noreferrer">▶ နားထောင်ရန် · Preview</a>' : "")
+            + "</div>"
+            + '<form class="choice" data-index="' + i + '" data-cue="' + cueId + '">'
+            + '<div class="choice-grid">'
+            + '<div class="field"><label for="yt-' + i + '">YouTube link</label>'
+            + '<input id="yt-' + i + '" name="youtube" type="url" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…" /></div>'
+            + '<div class="field"><label for="title-' + i + '">သီချင်းခေါင်းစဉ် <span class="en">Song title</span></label>'
+            + '<input id="title-' + i + '" name="title" type="text" autocomplete="off" placeholder="Song title – Artist" /></div>'
+            + '<div class="field wide"><label for="note-' + i + '">မှတ်ချက် <span class="en">Note · start timing (optional)</span></label>'
+            + '<input id="note-' + i + '" name="note" type="text" autocomplete="off" placeholder="ဥပမာ 0:45 က စဖွင့်ပေးပါ" /></div>'
+            + "</div>"
+            + '<div class="save-row"><button class="save-btn" type="submit">Save · ပို့ရန်</button>'
+            + '<p class="status" role="status" aria-live="polite"></p></div>'
+            + "</form></section>";
+        });
+
+        html += '<p class="foot">Amoré Wedding Tokyo ♡</p>';
+        document.getElementById("content").innerHTML = html;
+
+        var forms = document.querySelectorAll("form.choice");
+        forms.forEach(function (form) {
+          form.addEventListener("submit", function (ev) {
+            ev.preventDefault();
+            saveScene(form);
+          });
+        });
+      }
+
+      function setStatus(form, text, kind) {
+        var el = form.querySelector(".status");
+        el.textContent = text;
+        el.className = "status" + (kind ? " " + kind : "");
+      }
+
+      function saveScene(form) {
+        var scene = form.closest(".scene").getAttribute("data-scene");
+        var youtube = form.elements.youtube.value.trim();
+        var title = form.elements.title.value.trim();
+        var note = form.elements.note.value.trim();
+        var btn = form.querySelector(".save-btn");
+
+        if (!ENDPOINT_URL) {
+          /* Never fake success; keep the typed values as they are. */
+          setStatus(form, "ပို့တဲ့စနစ် ပြင်ဆင်နေတုန်းပါ — ခဏစောင့်ပြီး ပြန်ပို့ကြည့်ပါနော်", "warn");
+          return;
+        }
+        if (!youtube && !title) {
+          setStatus(form, "YouTube link ဒါမှမဟုတ် သီချင်းခေါင်းစဉ် တစ်ခုခု ထည့်ပေးပါနော်", "warn");
+          return;
+        }
+
+        var params = new URLSearchParams();
+        params.append("couple", COUPLE);
+        params.append("scene", scene);
+        params.append("song_title", title);
+        params.append("youtube_url", youtube);
+        params.append("note", note);
+        params.append("cue_id", form.getAttribute("data-cue") || "");
+
+        btn.disabled = true;
+        setStatus(form, "ပို့နေတယ်…", "");
+        fetch(ENDPOINT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: params.toString()
+        }).then(function () {
+          btn.disabled = false;
+          setStatus(form, "✓ ပို့ပြီးပြီ — team က စစ်ပြီးရင် အတည်ပြုပေးမယ်", "ok");
+        }).catch(function () {
+          btn.disabled = false;
+          setStatus(form, "ပို့လို့ မရသေးပါဘူး — internet စစ်ပြီး ပြန်ပို့ကြည့်ပါနော်", "err");
+        });
+      }
+
+      /* ---------- Lock ---------- */
+      document.getElementById("lock-form").addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var date = document.getElementById("lock-date").value.replace(/[\s\-\/]/g, "");
+        var initials = document.getElementById("lock-initials").value.replace(/\s/g, "").toUpperCase();
+        if (date === "20261212" && initials === "KSHMPS") {
+          document.getElementById("lock").classList.add("hidden");
+          buildContent();
+          document.getElementById("content").classList.remove("hidden");
+          window.scrollTo(0, 0);
+        } else {
+          var err = document.getElementById("lock-error");
+          err.classList.add("show");
+          var card = document.getElementById("lock-form");
+          card.classList.remove("shake");
+          void card.offsetWidth;
+          card.classList.add("shake");
+        }
+      });
+    </script>
+  </body>
+</html>
