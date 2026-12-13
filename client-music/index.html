@@ -75,23 +75,33 @@
   .legend .lg-star{color:var(--gold);font-weight:700}
   .legend .lg-amber{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);vertical-align:middle}
 
-  /* ---------- Main cards ---------- */
-  .main-list{display:flex;flex-direction:column;gap:var(--sp-12);margin-top:var(--sp-16)}
-  .card{display:flex;align-items:center;gap:var(--sp-12);background:var(--paper);
-    border:1px solid var(--line);border-radius:8px;padding:var(--sp-12);min-height:96px;
-    scroll-margin-top:110px}
-  .card.chosen{background:var(--gold-soft);border-color:var(--gold)}
-  .card.pending{background:#FBF1DE;border-color:var(--amber)}
-  .card.amore{background:var(--paper);border-color:var(--line)}
-  .card-char{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--bg)}
-  .card-info{flex:1;min-width:0}
-  .card-name{font-family:"Noto Serif Myanmar",serif;font-size:var(--fs-16);font-weight:600;
-    margin:0;line-height:1.3}
-  .card-jp{font-size:11px;color:var(--muted);margin:0;line-height:1.3}
-  .card-state{font-size:var(--fs-14);margin:var(--sp-4) 0 0;line-height:1.4;
+  /* ---------- One program-order list ---------- */
+  .program-list{display:flex;flex-direction:column;gap:var(--sp-8);margin-top:var(--sp-16)}
+  .scene-row{display:flex;align-items:center;gap:var(--sp-12);background:var(--paper);
+    border:1px solid var(--line);border-radius:8px;padding:var(--sp-8) var(--sp-12);
+    min-height:64px;scroll-margin-top:118px;text-align:left;color:var(--ink);width:100%}
+  .scene-row.non-main{cursor:pointer}
+  .scene-row.non-main:active{background:var(--gold-soft)}
+  .scene-row.main{min-height:96px;padding:var(--sp-12);border-left:4px solid var(--gold);
+    box-shadow:0 1px 0 rgba(176,141,87,.12)}
+  .scene-row.chosen{background:var(--gold-soft);border-color:var(--gold)}
+  .scene-row.pending{background:#FBF1DE;border-color:var(--amber)}
+  .scene-row.main.pending{border-left-color:var(--gold)}
+  .scene-char{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--bg)}
+  .scene-row.main .scene-char{width:64px;height:64px}
+  .scene-info{flex:1;min-width:0}
+  .scene-name{font-family:"Noto Serif Myanmar",serif;font-size:var(--fs-14);font-weight:600;
+    margin:0;line-height:1.35}
+  .scene-row.main .scene-name{font-size:var(--fs-16)}
+  .scene-jp{font-size:11px;color:var(--muted);font-weight:400;margin-left:var(--sp-4);white-space:nowrap}
+  .main-chip{display:inline-block;margin-left:var(--sp-4);padding:1px 8px;border-radius:999px;
+    background:var(--gold);color:#FFFDF9;font-family:"Noto Sans Myanmar",sans-serif;
+    font-size:11.5px;font-weight:700;line-height:1.5;vertical-align:middle;white-space:nowrap}
+  .scene-state{font-size:var(--fs-12);margin:var(--sp-4) 0 0;line-height:1.45;
     overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-  .card-state .tick{color:var(--gold);font-weight:700}
-  .card-state .song-muted{color:var(--muted)}
+  .scene-row.main .scene-state{font-size:var(--fs-14)}
+  .scene-state .tick{color:var(--gold);font-weight:700}
+  .scene-state .song-muted{color:var(--muted)}
   .state-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;
     font-weight:700;line-height:1.5;vertical-align:middle;margin-right:var(--sp-4)}
   .state-tag.client{background:var(--gold);color:#FFFDF9}
@@ -101,37 +111,16 @@
     margin-right:var(--sp-4);vertical-align:middle}
   .omakase-pill{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--bg);
     border:1px solid var(--line);color:var(--muted);font-size:var(--fs-12)}
-  .card-actions{display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-8);flex:0 0 auto}
+  .scene-actions{display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-8);flex:0 0 auto}
   .play-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);
     background:var(--paper);color:var(--gold);font-size:var(--fs-14);display:flex;
-    align-items:center;justify-content:center;text-decoration:none}
+    align-items:center;justify-content:center;text-decoration:none;flex:0 0 auto}
+  .play-btn.small{width:36px;height:36px;font-size:12px}
   .primary-btn{min-height:44px;padding:0 var(--sp-16);border-radius:7px;font-size:var(--fs-14);
     font-weight:700;white-space:nowrap}
   .primary-btn.fill{border:1px solid var(--ink);background:var(--ink);color:#F7F0E1}
   .primary-btn.outline{border:1px solid var(--gold);background:transparent;color:var(--ink)}
-
-  /* ---------- Omakase section ---------- */
-  .omakase{margin-top:var(--sp-24);border:1px solid var(--line);border-radius:8px;background:var(--paper)}
-  .omakase-head{width:100%;min-height:52px;display:flex;align-items:center;gap:var(--sp-8);
-    padding:0 var(--sp-16);border:0;background:none;color:var(--ink);
-    font-size:var(--fs-14);font-weight:600;text-align:left}
-  .omakase-head .chev{margin-left:auto;color:var(--gold);transition:transform .25s}
-  .omakase.open .omakase-head .chev{transform:rotate(180deg)}
-  .omakase-body{display:none;border-top:1px solid var(--line)}
-  .omakase.open .omakase-body{display:block}
-  .omakase-row{width:100%;display:flex;align-items:center;gap:var(--sp-12);min-height:56px;
-    padding:var(--sp-8) var(--sp-16);border:0;border-bottom:1px solid var(--line);
-    background:none;color:var(--ink);text-align:left}
-  .omakase-row:last-child{border-bottom:0}
-  .omakase-row:active{background:var(--gold-soft)}
-  .omakase-row.state-client{background:var(--gold-soft)}
-  .omakase-row.state-pending{background:#FBF1DE}
-  .omakase-char{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:0 0 auto;background:var(--bg)}
-  .omakase-info{flex:1;min-width:0}
-  .omakase-name{display:block;font-size:var(--fs-14);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .omakase-state{display:block;font-size:var(--fs-12);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
-  .omakase-state .song{color:var(--muted)}
-  .omakase-state .tick{color:var(--gold);font-weight:700}
+  .row-chev{color:var(--gold);font-size:20px;line-height:1;flex:0 0 auto}
 
   .foot{margin-top:var(--sp-24);text-align:center;color:var(--muted);font-size:var(--fs-12)}
 
@@ -276,7 +265,7 @@
   /* cue_id | Burmese name | Japanese label | current title | starred(client_requested) | YouTube | main | picks */
   var SCENES = [
     [41,"ဧည့်သည်ကြိုဆိုချိန်","受付開始",PLACEHOLDER_TITLE,false,"",false,[]],
-    [42,"Profile Movie ပြသချိန်","プロフィールムービー","Profile Video",true,"",true,
+    [42,"Profile Movie ပြသချိန်","プロフィールムービー","Profile Video",true,"https://drive.google.com/file/d/1mloNO-iGAG42ARnOpCQwUiIILO_E8Vpp/view?usp=drivesdk",true,
       ["A Thousand Years — Christina Perri","Perfect — Ed Sheeran","All of Me — John Legend","Thinking Out Loud — Ed Sheeran","I Choose You — Sara Bareilles"]],
     [43,"သတို့သား/သတို့သမီး ဝင်ရောက်ချိန်","新郎新婦入場","I Like Me Better – Piano Cover (Lauv)",true,"https://youtu.be/2YUW1a7g1Ms",true,
       ["Beautiful in White — Shane Filan","Marry Me — Train","Love Story — Taylor Swift","Can't Help Falling in Love — Haley Reinhart","愛をこめて花束を — Superfly"]],
@@ -349,33 +338,28 @@
   }
   function shortName(name){ return name.replace("ဂုဏ်ပြု",""); }
 
-  function cardHtml(i){
-    var s=SCENES[i], chosen=isChosen(i), st=stateOf(i), yt=displayYt(i);
-    var state=stateHtml(i);
-    var cls=st==="client"?" chosen":(st==="pending"?" pending":(st==="amore"?" amore":""));
-    return '<section class="card'+cls+'" id="card-'+i+'">'
-      +'<img class="card-char" src="'+CHARS[s[0]]+'" alt="" loading="lazy" />'
-      +'<div class="card-info">'
-      +'<h3 class="card-name">'+esc(s[1])+'</h3>'
-      +'<p class="card-jp jp">'+esc(s[2])+'</p>'
-      +'<p class="card-state">'+state+'</p>'
-      +'</div>'
-      +'<div class="card-actions">'
-      +(yt?'<a class="play-btn" href="'+esc(yt)+'" target="_blank" rel="noopener noreferrer" aria-label="နားထောင်ရန်">▶</a>':"")
-      +'<button type="button" class="primary-btn '+(chosen?"outline":"fill")+'" data-open="'+i+'">'
-      +(chosen?"ပြောင်းမယ်":"သီချင်းရွေးမယ်")+'</button>'
-      +'</div></section>';
-  }
-
-  function omakaseRowHtml(i){
-    var s=SCENES[i], st=stateOf(i);
-    return '<button type="button" class="omakase-row state-'+st+'" data-open="'+i+'">'
-      +'<img class="omakase-char" src="'+CHARS[s[0]]+'" alt="" loading="lazy" />'
-      +'<span class="omakase-info">'
-      +'<span class="omakase-name">'+esc(s[1])+'</span>'
-      +'<span class="omakase-state">'+stateHtml(i)+'</span>'
-      +'</span>'
-      +'</button>';
+  function rowHtml(i){
+    var s=SCENES[i], chosen=isChosen(i), st=stateOf(i), yt=displayYt(i), main=!!s[6];
+    var cls=(main?" main":" non-main")+(st==="client"?" chosen":(st==="pending"?" pending":""));
+    var name=esc(s[1])+(main?' <span class="main-chip">🎵 အဓိကနေရာ</span>':"")
+      +'<span class="scene-jp jp">'+esc(s[2])+'</span>';
+    var actions="";
+    if(main){
+      actions='<div class="scene-actions">'
+        +(yt?'<a class="play-btn" href="'+esc(yt)+'" target="_blank" rel="noopener noreferrer" aria-label="နားထောင်ရန်">▶</a>':"")
+        +'<button type="button" class="primary-btn '+(chosen?"outline":"fill")+'" data-open="'+i+'">'
+        +(chosen?"ပြောင်းမယ်":"သီချင်းရွေးမယ်")+'</button></div>';
+    }else{
+      actions=(yt?'<a class="play-btn small" data-preview href="'+esc(yt)+'" target="_blank" rel="noopener noreferrer" aria-label="နားထောင်ရန်">▶</a>':"")
+        +'<span class="row-chev" aria-hidden="true">›</span>';
+    }
+    var openAttrs=main?"":' data-open="'+i+'" role="button" tabindex="0" aria-label="'+esc(s[1])+' သီချင်းပြောင်းရန်"';
+    return '<section class="scene-row'+cls+'" id="row-'+i+'"'+openAttrs+'>'
+      +'<img class="scene-char" src="'+CHARS[s[0]]+'" alt="" loading="lazy" />'
+      +'<div class="scene-info">'
+      +'<h3 class="scene-name">'+name+'</h3>'
+      +'<p class="scene-state">'+stateHtml(i)+'</p>'
+      +'</div>'+actions+'</section>';
   }
 
   function render(){
@@ -386,8 +370,6 @@
       ? '<button type="button" class="progress-cta" id="progress-cta" data-target="'+nextUnchosen+'">'
         +esc(shortName(SCENES[nextUnchosen][1]))+' ကျန်သေးတယ် ↓</button>'
       : '<span class="progress-cta done">အဓိကနေရာအားလုံး ရွေးပြီး ✓</span>';
-    var others=SCENES.map(function(s,i){return i;}).filter(function(i){return !SCENES[i][6];});
-    var omakaseOpen=document.querySelector(".omakase.open")!==null;
 
     document.getElementById("content").innerHTML=
       '<header class="hdr">'
@@ -401,29 +383,24 @@
       +cta+'</div>'
       +'<div class="progress-track"><div class="progress-fill" style="width:'
       +(mains.length?Math.round(chosenCount/mains.length*100):0)+'%"></div></div>'
-      +'<div class="legend"><span class="lg-star">⭐ သင်ရွေးထားတာ</span> · '
+      +'<div class="legend">🎵 အဓိကနေရာ · <span class="lg-star">⭐ သင်ရွေးထားတာ</span> · '
       +'<span class="lg-amber"></span> မပို့ရသေး · Amoré စီစဉ်ထားတာ · お任せ</div></div>'
-      +'<div class="main-list">'+mains.map(cardHtml).join("")+'</div>'
-      +'<section class="omakase'+(omakaseOpen?" open":"")+'" id="omakase">'
-      +'<button type="button" class="omakase-head" id="omakase-head" aria-expanded="'+omakaseOpen+'">'
-      +'お任せ '+others.length+' နေရာ — Amoré က စီစဉ်ပေးမယ်'
-      +'<span class="chev" aria-hidden="true">▾</span></button>'
-      +'<div class="omakase-body">'+others.map(omakaseRowHtml).join("")+'</div>'
-      +'</section>'
+      +'<div class="program-list">'+SCENES.map(function(s,i){return rowHtml(i);}).join("")+'</div>'
       +'<p class="foot">Amoré Wedding Tokyo · #ProducedByAmoreMay</p>';
 
     var ctaBtn=document.getElementById("progress-cta");
     if(ctaBtn) ctaBtn.addEventListener("click",function(){
-      var el=document.getElementById("card-"+ctaBtn.getAttribute("data-target"));
+      var el=document.getElementById("row-"+ctaBtn.getAttribute("data-target"));
       if(el) el.scrollIntoView({behavior:"smooth",block:"center"});
     });
-    document.getElementById("omakase-head").addEventListener("click",function(){
-      var box=document.getElementById("omakase");
-      box.classList.toggle("open");
-      this.setAttribute("aria-expanded",box.classList.contains("open"));
-    });
     Array.prototype.forEach.call(document.querySelectorAll("[data-open]"),function(el){
-      el.addEventListener("click",function(){openSheet(parseInt(el.getAttribute("data-open"),10));});
+      el.addEventListener("click",function(e){
+        if(e.target.closest&&e.target.closest("[data-preview]"))return;
+        openSheet(parseInt(el.getAttribute("data-open"),10));
+      });
+      el.addEventListener("keydown",function(e){
+        if(e.key==="Enter"||e.key===" "){e.preventDefault();openSheet(parseInt(el.getAttribute("data-open"),10));}
+      });
     });
     updateSaveBar();
   }
