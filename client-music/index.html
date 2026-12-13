@@ -71,9 +71,28 @@
   .progress-cta.done{border-color:var(--ok);color:var(--ok)}
   .progress-track{height:3px;background:var(--line);border-radius:2px;margin-top:var(--sp-8);overflow:hidden}
   .progress-fill{height:100%;background:var(--gold);border-radius:2px;transition:width .35s ease}
-  .legend{margin-top:var(--sp-8);font-size:11.5px;color:var(--muted);line-height:1.4}
-  .legend .lg-star{color:var(--gold);font-weight:700}
-  .legend .lg-amber{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);vertical-align:middle}
+  .info-btn{margin-left:auto;flex:0 0 auto;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:var(--paper);color:var(--gold);
+    font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
+  .info-btn:active{background:var(--gold-soft)}
+  /* Icon chips replace repeated label text (May, 13 Dec) — meanings in ⓘ sheet */
+  .icon-chip{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+    border-radius:50%;font-size:13px;line-height:1;vertical-align:-6px;margin-right:var(--sp-4)}
+  .icon-chip.main-ic{background:var(--gold);color:#FFFDF9}
+  .icon-chip.client-ic{background:var(--gold-soft);border:1px solid var(--gold)}
+  .icon-chip.pending-ic{background:#FBF1DE;border:1px solid var(--amber)}
+  .icon-chip.amore-ic{background:var(--bg);border:1px solid var(--line)}
+  .icon-chip .amber-dot{margin-right:0}
+  .info-list{list-style:none;margin:0;padding:0}
+  .info-list li{display:flex;align-items:center;gap:var(--sp-12);padding:var(--sp-12) 0;
+    border-bottom:1px solid var(--line)}
+  .info-list li:last-child{border-bottom:0}
+  .info-list .icon-chip{width:34px;height:34px;font-size:17px;margin-right:0;flex:0 0 auto}
+  .info-list .omakase-pill{flex:0 0 auto}
+  .info-text{flex:1;min-width:0}
+  .info-text b{display:block;font-size:var(--fs-14)}
+  .info-text span{display:block;font-size:var(--fs-12);color:var(--muted)}
+  .foot-info{margin-top:var(--sp-16)}
 
   /* ---------- One program-order list ---------- */
   .program-list{display:flex;flex-direction:column;gap:var(--sp-8);margin-top:var(--sp-16)}
@@ -98,24 +117,16 @@
   .scene-name{font-family:"Noto Serif Myanmar",serif;font-size:var(--fs-14);font-weight:600;
     margin:0;line-height:1.35}
   .scene-row.main .scene-name{font-size:var(--fs-16)}
-  .scene-jp{font-size:11px;color:var(--muted);font-weight:400;margin-left:var(--sp-4);white-space:nowrap}
-  .main-chip{display:inline-block;margin-left:var(--sp-4);padding:1px 8px;border-radius:999px;
-    background:var(--gold);color:#FFFDF9;font-family:"Noto Sans Myanmar",sans-serif;
-    font-size:11.5px;font-weight:700;line-height:1.5;vertical-align:middle;white-space:nowrap}
+  .scene-jp{font-size:10.5px;color:var(--muted);opacity:.75;font-weight:400;margin-left:var(--sp-4);white-space:nowrap}
   .scene-state{font-size:var(--fs-12);margin:var(--sp-4) 0 0;line-height:1.45;
     overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
   .scene-row.main .scene-state{font-size:var(--fs-14)}
   .scene-state .tick{color:var(--gold);font-weight:700}
   .scene-state .song-muted{color:var(--muted)}
-  .state-tag{display:inline-block;padding:1px 8px;border-radius:999px;font-size:11.5px;
-    font-weight:700;line-height:1.5;vertical-align:middle;margin-right:var(--sp-4)}
-  .state-tag.client{background:var(--gold);color:#FFFDF9}
-  .state-tag.pending{background:var(--amber);color:#FFFDF9}
-  .state-tag.amore{background:var(--bg);border:1px solid var(--line);color:var(--muted);font-weight:600}
   .amber-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--amber);
     margin-right:var(--sp-4);vertical-align:middle}
-  .omakase-pill{display:inline-block;padding:2px 10px;border-radius:999px;background:transparent;
-    border:1px dotted #C9B48C;color:var(--muted);font-size:var(--fs-12)}
+  .omakase-pill{display:inline-block;padding:1px 9px;border-radius:999px;background:transparent;
+    border:1px dotted #C9B48C;color:var(--muted);font-size:11.5px;line-height:1.5}
   .scene-actions{display:flex;flex-direction:column;align-items:flex-end;gap:var(--sp-8);flex:0 0 auto}
   .play-btn{width:44px;height:44px;border-radius:50%;border:1px solid var(--gold);
     background:var(--paper);color:var(--gold);font-size:var(--fs-14);display:flex;
@@ -329,6 +340,33 @@
   </div>
 </section>
 
+<section class="sheet" id="info-sheet" role="dialog" aria-modal="true" aria-labelledby="info-title">
+  <div class="sheet-inner">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div>
+        <h2 class="sheet-title" id="info-title">ⓘ အမှတ်အသားများ</h2>
+        <p class="sheet-jp">What the icons mean</p>
+      </div>
+      <button type="button" class="sheet-close" id="info-close" aria-label="ပိတ်ရန်">✕</button>
+    </div>
+    <ul class="info-list">
+      <li><span class="icon-chip main-ic">🎵</span>
+        <span class="info-text"><b>အဓိကနေရာ</b><span>ဒီနေရာတွေပဲ သီချင်း ရွေးပေးပါနော်</span></span></li>
+      <li><span class="icon-chip client-ic">⭐</span>
+        <span class="info-text"><b>သင်ရွေးထားတာ</b><span>သင်ကိုယ်တိုင် ရွေးထားတဲ့ သီချင်းပါ</span></span></li>
+      <li><span class="icon-chip pending-ic"><span class="amber-dot"></span></span>
+        <span class="info-text"><b>မပို့ရသေး</b><span>ရွေးထားပြီး team ဆီ မပို့ရသေးပါ — အောက်က Send ကို နှိပ်ပေးပါ</span></span></li>
+      <li><span class="icon-chip amore-ic">🎧</span>
+        <span class="info-text"><b>Amoré စီစဉ်ထားတာ</b><span>Amoré team က သတ်မှတ်ထားတဲ့ သီချင်းပါ</span></span></li>
+      <li><span class="omakase-pill">お任せ</span>
+        <span class="info-text"><b>お任せ</b><span>မရွေးလည်း ရပါတယ် — Amoré က စီစဉ်ပေးမယ်</span></span></li>
+      <li><span class="icon-chip amore-ic">▶</span>
+        <span class="info-text"><b>နားထောင်ရန်</b><span>သီချင်းကို preview နားထောင်လို့ရပါတယ်</span></span></li>
+    </ul>
+  </div>
+</section>
+
 <script>
   /* Apps Script bridge endpoint — fill in May's deployed Web app URL (…/exec).
      While empty, Send shows a small honest message and never fakes success. */
@@ -403,12 +441,12 @@
   function stateHtml(i){
     var st=stateOf(i), title=esc(displayTitle(i));
     if(st==="pending")
-      return '<span class="state-tag pending"><span class="amber-dot"></span>⭐ မပို့ရသေး</span>'+title;
+      return '<span class="icon-chip pending-ic" role="img" aria-label="မပို့ရသေး" title="မပို့ရသေး"><span class="amber-dot"></span></span>'+title;
     if(st==="client")
-      return '<span class="state-tag client">⭐ သင်ရွေးထားတာ</span><span class="tick">✓</span> '+title;
+      return '<span class="icon-chip client-ic" role="img" aria-label="သင်ရွေးထားတာ" title="သင်ရွေးထားတာ">⭐</span>'+title;
     if(st==="amore")
-      return '<span class="state-tag amore">Amoré စီစဉ်ထားတာ</span><span class="song-muted">'+title+'</span>';
-    return '<span class="omakase-pill">お任せ · Amoré စီစဉ်ပေးမယ်</span>';
+      return '<span class="icon-chip amore-ic" role="img" aria-label="Amoré စီစဉ်ထားတာ" title="Amoré စီစဉ်ထားတာ">🎧</span><span class="song-muted">'+title+'</span>';
+    return '<span class="omakase-pill">お任せ</span>';
   }
   function displayTitle(i){
     if(pending[i]) return pending[i].title;
@@ -426,14 +464,14 @@
   function rowHtml(i){
     var s=SCENES[i], chosen=isChosen(i), st=stateOf(i), yt=displayYt(i), main=!!s[6];
     var cls=(main?" main":" non-main")+(st==="client"?" chosen":(st==="pending"?" pending":(st==="omakase"?" unpicked":"")));
-    var name=esc(s[1])+(main?' <span class="main-chip">🎵 အဓိကနေရာ</span>':"")
+    var name=esc(s[1])+(main?' <span class="icon-chip main-ic" role="img" aria-label="အဓိကနေရာ" title="အဓိကနေရာ">🎵</span>':"")
       +'<span class="scene-jp jp">'+esc(s[2])+'</span>';
     var actions="";
     if(main){
       actions='<div class="scene-actions">'
         +(yt?'<a class="play-btn" href="'+esc(yt)+'" target="_blank" rel="noopener noreferrer" aria-label="နားထောင်ရန်">▶</a>':"")
         +'<button type="button" class="primary-btn '+(chosen?"outline":"fill")+'" data-open="'+i+'">'
-        +(chosen?"ပြောင်းမယ်":"သီချင်းရွေးမယ်")+'</button></div>';
+        +(chosen?"ပြောင်းမယ်":"ရွေးမယ်")+'</button></div>';
     }else{
       actions=(yt?'<a class="play-btn small" data-preview href="'+esc(yt)+'" target="_blank" rel="noopener noreferrer" aria-label="နားထောင်ရန်">▶</a>':"")
         +'<span class="row-chev" aria-hidden="true">›</span>';
@@ -453,30 +491,34 @@
     var nextUnchosen=mains.filter(function(i){return !isChosen(i);})[0];
     var cta=nextUnchosen!==undefined
       ? '<button type="button" class="progress-cta" id="progress-cta" data-target="'+nextUnchosen+'">'
-        +esc(shortName(SCENES[nextUnchosen][1]))+' ကျန်သေးတယ် ↓</button>'
-      : '<span class="progress-cta done">အဓိကနေရာအားလုံး ရွေးပြီး ✓</span>';
+        +esc(shortName(SCENES[nextUnchosen][1]))+' ↓</button>'
+      : '<span class="progress-cta done">🎵 ✓</span>';
 
     document.getElementById("content").innerHTML=
       '<header class="hdr">'
       +'<img class="hdr-logo" src="'+LOGO+'" alt="Amoré Wedding Tokyo" />'
       +'<div class="hdr-text"><h2 class="hdr-name">'+esc(COUPLE)+'</h2>'
       +'<p class="hdr-meta">'+esc(WEDDING_DATE_LABEL)+' · '+esc(VENUE_LABEL)+'</p></div>'
+      +'<button type="button" class="info-btn" data-info aria-label="အမှတ်အသားများ ရှင်းလင်းချက်">ⓘ</button>'
       +'</header>'
       +'<div class="progress"><div class="progress-row">'
-      +'<span class="progress-text">အဓိကနေရာ '+mains.length+' ခုပဲ ရွေးပေးပါနော် '
-      +'<span class="progress-count">ရွေးပြီး '+chosenCount+' / '+mains.length+'</span></span>'
+      +'<span class="progress-text"><span class="icon-chip main-ic" role="img" aria-label="အဓိကနေရာ">🎵</span>'
+      +'<span class="progress-count">'+chosenCount+' / '+mains.length+'</span></span>'
       +cta+'</div>'
       +'<div class="progress-track"><div class="progress-fill" style="width:'
       +(mains.length?Math.round(chosenCount/mains.length*100):0)+'%"></div></div>'
-      +'<div class="legend">🎵 အဓိကနေရာ · <span class="lg-star">⭐ သင်ရွေးထားတာ</span> · '
-      +'<span class="lg-amber"></span> မပို့ရသေး · Amoré စီစဉ်ထားတာ · お任せ</div></div>'
+      +'</div>'
       +'<div class="program-list">'+SCENES.map(function(s,i){return rowHtml(i);}).join("")+'</div>'
+      +'<p class="foot foot-info"><button type="button" class="info-btn" data-info aria-label="အမှတ်အသားများ ရှင်းလင်းချက်" style="margin:0 auto">ⓘ</button></p>'
       +'<p class="foot">Amoré Wedding Tokyo · #ProducedByAmoreMay</p>';
 
     var ctaBtn=document.getElementById("progress-cta");
     if(ctaBtn) ctaBtn.addEventListener("click",function(){
       var el=document.getElementById("row-"+ctaBtn.getAttribute("data-target"));
       if(el) el.scrollIntoView({behavior:"smooth",block:"center"});
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-info]"),function(el){
+      el.addEventListener("click",openInfo);
     });
     Array.prototype.forEach.call(document.querySelectorAll("[data-open]"),function(el){
       el.addEventListener("click",function(e){
@@ -495,7 +537,7 @@
     var bar=document.getElementById("save-bar");
     bar.classList.toggle("show",n>0);
     if(n>0) document.getElementById("save-bar-text").textContent=
-      "ရွေးထားတာ "+n+" ခု မပို့ရသေးပါ";
+      "● "+n;
   }
 
   /* ---------- Bottom sheet ---------- */
@@ -510,7 +552,7 @@
     var picks=s[7]||[];
     var current=pending[i]?pending[i].title:(stateOf(i)==="client"?s[3]:"");
     document.getElementById("sheet-picks").innerHTML=picks.length
-      ? '<p class="sheet-label">အကြံပြုသီချင်းများ · Popular picks</p>'
+      ? '<p class="sheet-label">Popular picks</p>'
         +picks.map(function(p){
           return '<div class="pick-row'+(p===current?" selected":"")+'" data-title="'+esc(p)+'">'
             +'<a class="play-btn" href="https://www.youtube.com/results?search_query='
@@ -568,7 +610,21 @@
     m.className="sheet-msg show"+(isErr?" err":""); m.textContent=text;
   }
   document.getElementById("sheet-close").addEventListener("click",closeSheet);
-  backdrop.addEventListener("click",closeSheet);
+  backdrop.addEventListener("click",function(){closeSheet();closeInfo();});
+  var infoSheet=document.getElementById("info-sheet");
+  function openInfo(){
+    backdrop.classList.add("show");
+    infoSheet.classList.add("show");
+    document.body.style.overflow="hidden";
+  }
+  function closeInfo(){
+    infoSheet.classList.remove("show");
+    if(!sheet.classList.contains("show")){
+      backdrop.classList.remove("show");
+      document.body.style.overflow="";
+    }
+  }
+  document.getElementById("info-close").addEventListener("click",closeInfo);
 
   /* ---------- Music URL → title double-check (May, 13 Dec) ----------
      Any music URL is accepted (YouTube, Drive, other https). The title is
