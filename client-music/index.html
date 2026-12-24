@@ -353,6 +353,99 @@
     .lock-card,.sheet.show,.icon-chip.client-ic{animation:none}
     .scene-row,.play-btn,.primary-btn,.unlock-btn,.pick-row{transition:none}
   }
+
+  /* ---------- Sage Arch: cute-but-elegant (May, 24 Dec 2026) ---------- */
+  :root{--sage:#7D8F69;--sage-deep:#5C6E4C;--sage-soft:#E4EAD9;--sage-pale:#EFF3E6;
+    --rose:#C08A7E;--rose-soft:#F6E7E1;--cream:#FBF7EE;--antique:#A98A54;
+    --pop:#5C6E4C;--pop2:#C08A7E;--pop-grad:linear-gradient(135deg,#6E8159,#93A67E)}
+  body{background:
+    radial-gradient(560px 320px at 110% -60px,rgba(125,143,105,.20),transparent 65%),
+    radial-gradient(520px 320px at -20% 200px,rgba(192,138,126,.16),transparent 65%),
+    radial-gradient(620px 380px at 90% 65%,rgba(169,138,84,.12),transparent 65%),
+    linear-gradient(180deg,#FDFBF4,var(--cream))}
+  /* botanical corner sprigs (inline SVG, no external asset) */
+  body::before,body::after{content:"";position:fixed;width:150px;height:220px;z-index:0;
+    pointer-events:none;opacity:.5;background-repeat:no-repeat;background-size:contain;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150'%3E%3Cg fill='none' stroke='%237D8F69' stroke-width='1.4'%3E%3Cpath d='M8 148 C20 100 26 55 48 8'/%3E%3Cpath d='M18 108 q-14-4-16-20 q14 2 16 20'/%3E%3Cpath d='M26 78 q-15-2-19-17 q15 0 19 17'/%3E%3Cpath d='M36 46 q-14 0-20-14 q14-2 20 14'/%3E%3Cpath d='M22 94 q13-8 24-2 q-9 11-24 2'/%3E%3Cpath d='M32 60 q13-7 23 0 q-10 10-23 0'/%3E%3C/g%3E%3Cg fill='%23C08A7E' opacity='.55'%3E%3Ccircle cx='52' cy='10' r='4'/%3E%3Ccircle cx='44' cy='22' r='3'/%3E%3C/g%3E%3C/svg%3E")}
+  body::before{left:-38px;top:0;transform:scaleX(-1)}
+  body::after{right:-38px;bottom:0}
+  .wrap{position:relative;z-index:1}
+  /* Lock: invitation arch */
+  .lock-card{background:linear-gradient(180deg,#FFFDF6,#FBF4E6);
+    border:1px solid #E3D5B8;border-radius:170px 170px 26px 26px;
+    padding:44px 26px 30px;box-shadow:0 18px 44px rgba(92,110,76,.16),inset 0 0 0 5px #FFFDF6,inset 0 0 0 6px #E9DCBE}
+  .lock-card h1{font-family:"Cormorant Garamond",serif;font-size:44px;color:var(--sage-deep)}
+  .lock-sub{color:var(--rose);font-weight:600}
+  .gold-rule{height:2px;background:linear-gradient(90deg,transparent,var(--antique),transparent)}
+  .field input{border-radius:14px;box-shadow:0 2px 12px rgba(92,110,76,.08)}
+  .field input:focus{box-shadow:0 0 0 3px rgba(125,143,105,.30)}
+  .unlock-btn{background:var(--pop-grad);box-shadow:0 10px 24px rgba(92,110,76,.34);
+    font-family:"Cormorant Garamond",serif;font-size:19px;letter-spacing:.04em}
+  .unlock-btn:active{background:var(--pop-grad);box-shadow:0 4px 12px rgba(92,110,76,.3)}
+  /* Header + progress hearts */
+  .hdr-name{font-family:"Cormorant Garamond",serif;font-size:26px;color:var(--sage-deep)}
+  .hdr-meta{color:var(--rose)}
+  .progress{background:rgba(251,247,238,.9)}
+  .progress-count{color:var(--sage-deep)}
+  .progress-hearts{letter-spacing:3px;font-size:15px;margin-left:6px;white-space:nowrap}
+  .progress-hearts .h-on{color:var(--antique)}
+  .progress-hearts .h-off{color:#D8CDB2}
+  .progress-track{background:var(--sage-soft)}
+  .progress-fill{background:linear-gradient(90deg,var(--sage),var(--antique))}
+  .progress-cta{color:var(--sage-deep);box-shadow:0 3px 12px rgba(92,110,76,.14)}
+  .info-btn{color:var(--sage);box-shadow:0 3px 12px rgba(92,110,76,.14)}
+  /* Scene cards: invitation arches */
+  .scene-row{border-radius:34px 34px 20px 20px;background:#FFFDF7;
+    box-shadow:0 4px 18px rgba(92,110,76,.10),inset 0 0 0 1px #EDE3CC}
+  .scene-char{border-radius:999px 999px 14px 14px;box-shadow:0 5px 14px rgba(125,143,105,.30)}
+  .scene-row.main{border-radius:52px 52px 24px 24px;padding:16px 14px;
+    background:linear-gradient(140deg,#F2F5E9,#FBF1E9);
+    box-shadow:0 10px 28px rgba(125,143,105,.20),inset 0 0 0 1.5px rgba(169,138,84,.55)}
+  .scene-row.main .scene-char{border-radius:999px 999px 18px 18px}
+  .scene-row.main .scene-name{font-family:"Noto Serif Myanmar",serif;font-size:17.5px;color:var(--sage-deep)}
+  .scene-row.chosen{background:linear-gradient(140deg,#EFF3E2,#FAEDE4)}
+  .scene-row.unpicked{border:2px dotted #B9C4A4;background:rgba(255,253,247,.65);box-shadow:none}
+  .scene-row.main.unpicked{border:2.5px dotted var(--sage);background:rgba(247,250,240,.8);box-shadow:none}
+  .scene-row.pending{background:linear-gradient(140deg,#FFF4DE,#FBEADB);box-shadow:0 6px 20px rgba(192,122,18,.18)}
+  .icon-chip.main-ic{background:linear-gradient(135deg,var(--sage),var(--sage-deep));box-shadow:0 3px 8px rgba(92,110,76,.35)}
+  .icon-chip.client-ic{background:#F7E7BC;border-color:var(--antique)}
+  .omakase-pill{border-color:#B9C4A4;color:var(--sage-deep)}
+  .play-btn{background:linear-gradient(135deg,var(--rose),#D3A08F);box-shadow:0 6px 16px rgba(192,138,126,.38)}
+  .primary-btn.fill{background:var(--pop-grad);box-shadow:0 7px 18px rgba(92,110,76,.32)}
+  .primary-btn.outline{border-color:var(--antique);background:#FFFDF7;color:var(--sage-deep)}
+  .row-chev{color:#B9C4A4}
+  /* Sheet */
+  .sheet{border-radius:34px 34px 0 0;background:#FFFCF4}
+  .sheet-char{border-radius:999px 999px 14px 14px;box-shadow:0 6px 16px rgba(125,143,105,.32)}
+  .sheet-title{font-family:"Noto Serif Myanmar",serif;color:var(--sage-deep)}
+  .sheet-label{color:var(--rose)}
+  .pick-art{border-radius:999px 999px 12px 12px}
+  .pick-row:nth-of-type(5n+1) .pick-art{background:linear-gradient(150deg,#7D8F69,#A9BC93)}
+  .pick-row:nth-of-type(5n+2) .pick-art{background:linear-gradient(150deg,#C08A7E,#DDB0A2)}
+  .pick-row:nth-of-type(5n+3) .pick-art{background:linear-gradient(150deg,#A98A54,#CBAF7E)}
+  .pick-row:nth-of-type(5n+4) .pick-art{background:linear-gradient(150deg,#93A67E,#C3D2AC)}
+  .pick-row:nth-of-type(5n+5) .pick-art{background:linear-gradient(150deg,#B98A96,#D9B4BC)}
+  .pick-row.selected{background:linear-gradient(130deg,#EFF3E2,#FAEDE4)}
+  .pick-choose{background:var(--sage-soft);color:var(--sage-deep)}
+  .pick-row.selected .pick-choose{background:var(--pop-grad);box-shadow:0 6px 15px rgba(92,110,76,.32)}
+  .sheet .field input:focus{box-shadow:0 0 0 3px rgba(125,143,105,.28)}
+  .step-btn{background:var(--sage-soft);color:var(--sage-deep)}
+  .step-btn:active{background:#DCE6CC}
+  .sheet-save{background:var(--pop-grad);box-shadow:0 9px 22px rgba(92,110,76,.32)}
+  .sheet-save:not(:disabled):active{background:var(--pop-grad)}
+  .sheet-omakase{border-color:var(--sage);color:var(--sage-deep)}
+  .confirm-card{background:linear-gradient(130deg,#EFF3E2,#FAEDE4)}
+  .review-char{border-radius:999px 999px 12px 12px;box-shadow:0 5px 14px rgba(125,143,105,.28)}
+  /* Floating send bar: deep sage */
+  .save-bar{background:rgba(70,84,58,.96);color:#F7F3E4;box-shadow:0 14px 34px rgba(70,84,58,.36)}
+  .save-bar .primary-btn.fill{background:linear-gradient(135deg,#C08A7E,#D3A08F);box-shadow:0 7px 18px rgba(192,138,126,.45)}
+  .save-bar-msg{color:#E4EAD9}
+  /* Sparkle burst on pick confirm */
+  .sparkle{position:fixed;z-index:60;pointer-events:none;font-size:16px;color:var(--antique);
+    animation:sparkleFly .9s ease-out forwards}
+  @keyframes sparkleFly{0%{opacity:1;transform:translate(0,0) scale(.6) rotate(0)}
+    100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.25) rotate(70deg)}}
+  @media (prefers-reduced-motion:reduce){.sparkle{display:none}}
 </style>
 </head>
 <body>
@@ -635,7 +728,8 @@
       +'</header>'
       +'<div class="progress"><div class="progress-row">'
       +'<span class="progress-text"><span class="icon-chip main-ic" role="img" aria-label="အဓိကနေရာ">🎵</span>'
-      +'<span class="progress-count">'+chosenCount+' / '+mains.length+'</span></span>'
+      +'<span class="progress-count">'+chosenCount+' / '+mains.length+'</span>'
+      +'<span class="progress-hearts" aria-hidden="true">'+mains.map(function(_,k){return '<span class="'+(k<chosenCount?"h-on":"h-off")+'">♥</span>';}).join("")+'</span></span>'
       +cta+'</div>'
       +'<div class="progress-track"><div class="progress-fill" style="width:'
       +(mains.length?Math.round(chosenCount/mains.length*100):0)+'%"></div></div>'
@@ -868,6 +962,22 @@
     return ok;
   }
 
+
+  /* Sage Arch sparkle burst when a pick is confirmed (May, 24 Dec) */
+  function sparkleBurst(i){
+    try{
+      var row=document.getElementById("row-"+i); if(!row)return;
+      var r=row.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+34;
+      ["✦","♥","✧","⭐","✦","♥"].forEach(function(ch,k){
+        var el=document.createElement("span");el.className="sparkle";el.textContent=ch;
+        el.style.left=cx+"px";el.style.top=cy+"px";
+        el.style.setProperty("--dx",((k-2.5)*34)+"px");
+        el.style.setProperty("--dy",(-46-(k%3)*22)+"px");
+        document.body.appendChild(el);
+        setTimeout(function(){el.remove();},950);
+      });
+    }catch(e){}
+  }
   document.getElementById("sheet-save").addEventListener("click",function(){
     if(sheetIndex<0||!validateSheet())return;
     var url=urlInput.value.trim();
@@ -882,8 +992,10 @@
       startSec:clampTime(),
       note:document.getElementById("sheet-note").value.trim()
     };
+    var savedIndex=sheetIndex;
     closeSheet();
     render();
+    sparkleBurst(savedIndex);
   });
 
   /* ↩ お任せ — clear the client's pick, back to default (May, 13 Dec).
