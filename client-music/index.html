@@ -596,6 +596,7 @@
   document.getElementById("lock-logo").src = LOGO;
 
   var COUPLE = "Kyaw Soe Han & May Phyu Sin";
+  var COUPLE_ID = "C20261212-KM01"; /* SSOT key (K&M is display only) */
   var WEDDING_DATE_LABEL = "12 December 2026";
   var VENUE_LABEL = "East Gallery 6F";
   var PLACEHOLDER_TITLE = "(သီချင်း plan မှာ မပါ)";
@@ -1081,7 +1082,8 @@
         ?"開始タイミング: "+Math.floor(p.startSec/60)+":"
           +((p.startSec%60)<10?"0":"")+(p.startSec%60)+" から":"";
       var body=new URLSearchParams({
-        couple:COUPLE, scene:s[2], song_title:p.title,
+        couple:COUPLE, couple_id:COUPLE_ID, scene:s[2], song_title:p.title,
+        start_offset:String(p.startSec||0), omakase:p.omakase?"1":"",
         youtube_url:p.yt,
         note:[p.omakase?"お任せに戻す · clear client pick":"",startNote,p.note]
           .filter(Boolean).join(" · "),
@@ -1125,6 +1127,29 @@
     if(d.length>6)out=d.slice(0,4)+" / "+d.slice(4,6)+" / "+d.slice(6);
     this.value=out;
   });
+  /* SSOT: read this couple's scenes from bridge sheet via Apps Script.
+     Fallback = embedded pilot scenes above (never blank). */
+  function loadSSOT(){
+    if(!APPS_SCRIPT_ENDPOINT)return;
+    fetch(APPS_SCRIPT_ENDPOINT+"?couple_id="+encodeURIComponent(COUPLE_ID))
+      .then(function(r){return r.json();})
+      .then(function(d){
+        if(!d||!d.ok||!d.scenes)return;
+        d.scenes.forEach(function(r){
+          for(var i=0;i<SCENES.length;i++){
+            if(String(SCENES[i][0])===String(r.cue_id)){
+              SCENES[i][1]=r.name_my||SCENES[i][1];
+              SCENES[i][2]=r.name_jp||SCENES[i][2];
+              SCENES[i][3]=r.song_title||PLACEHOLDER_TITLE;
+              SCENES[i][4]=!!r.client_pick;
+              SCENES[i][5]=r.youtube_url||"";
+              SCENES[i][6]=!!r.is_main;
+            }
+          }
+        });
+        render();
+      }).catch(function(){});
+  }
   document.getElementById("lock-form").addEventListener("submit",function(e){
     e.preventDefault();
     var date=dateInput.value.replace(/\D/g,"");
@@ -1134,6 +1159,7 @@
       document.getElementById("content").classList.remove("hidden");
       render();
       window.scrollTo(0,0);
+      loadSSOT();
     }else{
       document.getElementById("lock-error").style.display="block";
     }
