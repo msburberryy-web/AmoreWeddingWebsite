@@ -537,6 +537,55 @@
   .scene-name{line-height:1.5;overflow-wrap:anywhere}
   .scene-jp{display:block;margin:2px 0 0}
   .must-badge,.opt-label{display:inline-block;margin-bottom:4px}
+
+  /* ---------- Card alignment + music bubble visibility (May 24 Dec screenshot) ---------- */
+  .scene-row{align-items:flex-start;gap:12px}
+  .scene-row.main{padding:16px 14px}
+  .scene-row.thin{padding:9px 12px 9px 9px}
+  .scene-info{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;
+    align-items:flex-start;text-align:left;padding-top:2px}
+  .scene-name{display:flex;flex-direction:column;align-items:flex-start;gap:5px;
+    width:100%;margin:0;line-height:1.45;overflow:visible;overflow-wrap:normal}
+  .scene-badge-row{display:flex;align-items:center;min-height:20px;line-height:1.35}
+  .must-badge,.opt-label{margin:0;line-height:1.35;white-space:normal}
+  .must-badge{padding:3px 10px}
+  .opt-label{display:inline-block;padding:3px 0}
+  .scene-title-line{display:flex;align-items:center;gap:8px;width:100%;min-height:30px}
+  .scene-title-text{flex:0 1 auto;min-width:0;line-height:1.45;overflow-wrap:break-word}
+  .scene-row.main .scene-title-text{font-size:17.5px}
+  .scene-row.thin .scene-title-text{font-size:13.5px}
+  .scene-jp{display:block;margin:0;line-height:1.45;font-size:11.5px;
+    color:#77694F;opacity:1;white-space:normal;overflow-wrap:break-word}
+  .scene-state{margin:6px 0 0;line-height:1.5;text-align:left}
+  .music-bubble{flex:0 0 auto;width:28px;height:28px;border-radius:50%;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:linear-gradient(145deg,#D9A441 0%,#C4745A 100%);color:#FFFFFF;
+    font-family:system-ui,-apple-system,sans-serif;font-size:17px;font-weight:700;line-height:1;
+    box-shadow:0 3px 9px rgba(180,95,82,.42),0 0 0 2px #FFF7E8,inset 0 0 0 1px rgba(255,255,255,.55);
+    text-shadow:0 1px 2px rgba(120,60,40,.45)}
+  .music-bubble.opt{background:linear-gradient(145deg,#A9A99F 0%,#76766C 100%);
+    box-shadow:0 3px 8px rgba(90,90,82,.35),0 0 0 2px #F4F2EA,inset 0 0 0 1px rgba(255,255,255,.5);
+    text-shadow:0 1px 2px rgba(60,60,55,.4)}
+  .scene-row.thin .music-bubble{width:24px;height:24px;font-size:15px}
+  .scene-row.thin .scene-title-line{min-height:26px}
+  .icon-chip.main-ic{background:linear-gradient(145deg,#D9A441 0%,#C4745A 100%);color:#FFFFFF;
+    font-family:system-ui,-apple-system,sans-serif;font-size:15px;font-weight:700;vertical-align:middle;
+    box-shadow:0 3px 9px rgba(180,95,82,.42),0 0 0 2px #FFF7E8}
+  .scene-actions{flex:0 0 auto;width:62px;padding-top:2px}
+  .add-label{line-height:1.35;white-space:normal}
+  @media (max-width:430px){
+    .journey{padding-left:36px}
+    .journey::before{left:13px}
+    .journey-node{left:-36px;width:30px;height:30px;font-size:14px}
+    .journey-node.next{left:-39px;width:36px;height:36px}
+    .journey-node.small{left:-27px;width:14px;height:14px}
+    .scene-row{gap:10px}
+    .scene-row.main{padding:14px 12px}
+    .scene-row.main .scene-char{width:72px;height:86px}
+    .scene-row.main .scene-title-text{font-size:16.5px}
+    .scene-actions{width:52px}
+    .scene-actions .add-btn{width:48px;height:48px}
+  }
 </style>
 </head>
 <body>
@@ -664,7 +713,7 @@
       <button type="button" class="sheet-close" id="info-close" aria-label="ပိတ်ရန်">✕</button>
     </div>
     <ul class="info-list">
-      <li><span class="icon-chip main-ic">🎵</span>
+      <li><span class="icon-chip main-ic">♪</span>
         <span class="info-text"><b>အဓိကနေရာ</b><span>ဒီနေရာတွေပဲ သီချင်း ရွေးပေးပါနော်</span></span></li>
       <li><span class="icon-chip client-ic">⭐</span>
         <span class="info-text"><b>သင်ရွေးထားတာ</b><span>သင်ကိုယ်တိုင် ရွေးထားတဲ့ သီချင်းပါ</span></span></li>
@@ -796,7 +845,11 @@
   function rowHtml(i,thin){
     var s=SCENES[i], chosen=isChosen(i), st=stateOf(i), yt=displayYt(i), main=!!s[6];
     var cls=(main?" main":" non-main")+(thin?" thin":"")+(st==="client"?" chosen":(st==="pending"?" pending":(st==="omakase"?" unpicked":"")));
-    var name=(main?'<span class="must-badge">★ Must choose · အဓိက</span><br>':'<span class="opt-label">OPTIONAL · မရွေးရင် Amoré စီစဉ်ပေးမယ်</span><br>')+esc(s[1])+(main?' <span class="icon-chip main-ic" role="img" aria-label="အဓိကနေရာ" title="အဓိကနေရာ">🎵</span>':"")
+    var name='<span class="scene-badge-row">'
+      +(main?'<span class="must-badge">★ Must choose · အဓိက</span>':'<span class="opt-label">OPTIONAL · မရွေးရင် Amoré စီစဉ်ပေးမယ်</span>')
+      +'</span>'
+      +'<span class="scene-title-line"><span class="scene-title-text">'+esc(s[1])+'</span>'
+      +'<span class="music-bubble'+(main?"":" opt")+'" role="img" aria-label="'+(main?"အဓိကနေရာ":"optional")+'" title="'+(main?"အဓိကနေရာ":"optional")+'">\u266A</span></span>'
       +'<span class="scene-jp jp">'+esc(s[2])+'</span>';
     var actions='<div class="scene-actions">'
       +'<button type="button" class="add-btn'+(chosen?" done":"")+'" data-open="'+i+'" aria-label="'
@@ -841,7 +894,7 @@
     var cta=nextUnchosen!==undefined
       ? '<button type="button" class="progress-cta" id="progress-cta" data-target="'+nextUnchosen+'">'
         +esc(shortName(SCENES[nextUnchosen][1]))+' ↓</button>'
-      : '<span class="progress-cta done">🎵 ✓</span>';
+      : '<span class="progress-cta done">♪ ✓</span>';
 
     document.getElementById("content").innerHTML=
       '<header class="hdr">'
@@ -851,7 +904,7 @@
       +'<button type="button" class="info-btn" data-info aria-label="အမှတ်အသားများ ရှင်းလင်းချက်">ⓘ</button>'
       +'</header>'
       +'<div class="progress"><div class="progress-row">'
-      +'<span class="progress-text"><span class="icon-chip main-ic" role="img" aria-label="အဓိကနေရာ">🎵</span>'
+      +'<span class="progress-text"><span class="icon-chip main-ic" role="img" aria-label="အဓိကနေရာ">♪</span>'
       +'<span class="progress-count">'+chosenCount+' / '+mains.length+'</span>'
       +'<span class="progress-hearts" aria-hidden="true">'+mains.map(function(_,k){return '<span class="'+(k<chosenCount?"h-on":"h-off")+'">♥</span>';}).join("")+'</span></span>'
       +cta+'</div>'
@@ -1166,7 +1219,7 @@
       var time=(!p.omakase&&p.startSec)?' <span class="review-time">⏱ '+fmtTime(p.startSec)+'</span>':"";
       return '<div class="review-item">'
         +'<img class="review-char" src="'+sceneArtSrc(s)+'" alt="" />'
-        +'<div class="review-info"><p class="review-scene">'+esc(s[1])+(s[6]?' 🎵':"")+'</p>'
+        +'<div class="review-info"><p class="review-scene">'+esc(s[1])+(s[6]?' ♪':"")+'</p>'
         +'<p class="review-song"><span class="amber-dot"></span> '+song+time+'</p></div>'
         +'<button type="button" class="review-edit" data-review-edit="'+i+'" aria-label="ပြင်ရန်">✏️</button>'
         +'<button type="button" class="review-remove" data-review-remove="'+i+'" aria-label="ဖျက်ရန်">✕</button>'
