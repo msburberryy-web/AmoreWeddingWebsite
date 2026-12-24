@@ -501,6 +501,38 @@
   .scene-row.thin .scene-state{margin-top:1px;font-size:11.5px}
   .scene-row.thin .add-btn{width:44px;height:44px;font-size:21px}
   .scene-row.thin .star-seal{width:23px;height:23px;line-height:23px;font-size:12px;top:-8px;right:12px}
+
+  /* ---------- Option B Wedding Day Journey (May approved 24 Dec) ---------- */
+  .journey{position:relative;margin-top:16px;padding-left:44px}
+  .journey::before{content:"";position:absolute;left:17px;top:14px;bottom:14px;width:0;
+    border-left:2.5px dotted #C9A86A;opacity:.75}
+  .journey-stop{position:relative;margin-bottom:14px}
+  .journey-stop.thin-stop{margin-bottom:8px}
+  .journey-node{position:absolute;left:-44px;top:50%;transform:translateY(-50%);width:36px;height:36px;
+    border-radius:50%;background:#FFFDF7;border:2px solid #C9A86A;color:var(--antique);
+    display:flex;align-items:center;justify-content:center;font-size:16px;z-index:2;
+    box-shadow:0 3px 10px rgba(169,138,84,.25)}
+  .journey-node.done{background:linear-gradient(145deg,#93A67E,#6E8159);border-color:#6E8159;color:#fff}
+  .journey-node.next{width:42px;height:42px;left:-47px;color:#C08A7E;border-color:#C08A7E;
+    box-shadow:0 0 0 6px rgba(192,138,126,.18),0 0 0 13px rgba(192,138,126,.10),0 6px 18px rgba(192,138,126,.4)}
+  .journey-node.small{width:14px;height:14px;left:-33px;border-width:2px;background:#FBF7EE;box-shadow:none}
+  .journey-node.small.done{background:var(--sage);border-color:var(--sage)}
+  .scene-row.next-stop{box-shadow:0 0 0 2px #C9A86A,0 0 0 7px rgba(201,168,106,.22),0 18px 40px rgba(169,138,84,.30)}
+  .you-are-here{position:absolute;top:-11px;right:18px;background:#FFFDF7;border:1px solid #E3D2A8;
+    color:var(--antique);font-size:10px;font-weight:800;letter-spacing:.12em;padding:2px 10px;border-radius:99px;z-index:3}
+  .must-badge{display:inline-block;background:#F3DCD4;color:#A96A5C;font-size:10px;font-weight:800;
+    letter-spacing:.1em;padding:2px 9px;border-radius:99px;margin-bottom:3px;text-transform:uppercase}
+  .opt-label{font-size:11px;color:#9AA88A;font-weight:700;letter-spacing:.06em}
+  .next-banner{display:flex;align-items:center;gap:12px;background:#E7EDD8;border:1px solid #CBD6B8;
+    border-radius:20px;padding:12px 14px;margin-top:14px;box-shadow:0 8px 22px rgba(92,110,76,.16)}
+  .next-banner .nb-text{flex:1;min-width:0}
+  .next-banner .nb-title{font-family:"Cormorant Garamond","Noto Serif Myanmar",serif;font-size:19px;color:var(--sage-deep);margin:0}
+  .next-banner .nb-sub{font-size:12px;color:#6E8159;margin:2px 0 0}
+  .jump-btn{flex:0 0 auto;min-height:48px;border:0;border-radius:99px;padding:0 18px;cursor:pointer;
+    background:linear-gradient(135deg,#C08A7E,#D3A08F);color:#fff;font-weight:800;font-size:14px;
+    box-shadow:0 7px 18px rgba(192,138,126,.45)}
+  .jump-btn:active{transform:scale(.96)}
+  .save-bar-warn{font-size:12px;color:#F2CFC0;margin:4px 0 0;text-align:center}
 </style>
 </head>
 <body>
@@ -757,7 +789,7 @@
   function rowHtml(i,thin){
     var s=SCENES[i], chosen=isChosen(i), st=stateOf(i), yt=displayYt(i), main=!!s[6];
     var cls=(main?" main":" non-main")+(thin?" thin":"")+(st==="client"?" chosen":(st==="pending"?" pending":(st==="omakase"?" unpicked":"")));
-    var name=esc(s[1])+(main?' <span class="icon-chip main-ic" role="img" aria-label="အဓိကနေရာ" title="အဓိကနေရာ">🎵</span>':"")
+    var name=(main?'<span class="must-badge">★ Must choose · အဓိက</span><br>':'<span class="opt-label">OPTIONAL · မရွေးရင် Amoré စီစဉ်ပေးမယ်</span><br>')+esc(s[1])+(main?' <span class="icon-chip main-ic" role="img" aria-label="အဓိကနေရာ" title="အဓိကနေရာ">🎵</span>':"")
       +'<span class="scene-jp jp">'+esc(s[2])+'</span>';
     var actions='<div class="scene-actions">'
       +'<button type="button" class="add-btn'+(chosen?" done":"")+'" data-open="'+i+'" aria-label="'
@@ -766,7 +798,7 @@
       +(yt?'<a class="play-btn small" data-preview href="'+esc(yt)+'" target="_blank" rel="noopener noreferrer" aria-label="နားထောင်ရန်">▶</a>':"")
       +'</div>';
     var openAttrs=(!main||st==="pending")?' data-open="'+i+'" role="button" tabindex="0" aria-label="'+esc(s[1])+' သီချင်းပြောင်းရန်"':"";
-    return '<section class="scene-row'+cls+'" id="row-'+i+'" style="--h:'+((i*47)%360)+'"'+openAttrs+'>'
+    return '<section class="scene-row'+cls+(i===NEXT_IDX?" next-stop":"")+'" id="row-'+i+'" style="--h:'+((i*47)%360)+'"'+openAttrs+'>'
       +(st==="client"?'<span class="star-seal" role="img" aria-label="သင်ရွေးထားတာ" title="သင်ရွေးထားတာ">★</span>':"")
       +'<img class="scene-char" src="'+charSrc(s[0])+'" alt="" loading="lazy" />'
       +'<div class="scene-info">'
@@ -775,27 +807,30 @@
       +'</div>'+actions+'</section>';
   }
 
+  var NEXT_IDX=-1;
+  function stopHtml(i){
+    var s=SCENES[i], main=!!s[6], chosen=isChosen(i), isNext=(i===NEXT_IDX);
+    var nodeCls="journey-node"+(main?"":" small")+(chosen?" done":"")+(isNext?" next":"");
+    var nodeIcon=main?(chosen?"✓":(isNext?"♥":"")):"";
+    return '<div class="journey-stop'+(main?"":" thin-stop")+'">'
+      +'<span class="'+nodeCls+'" aria-hidden="true">'+nodeIcon+'</span>'
+      +(isNext?'<span class="you-are-here">● YOU ARE HERE</span>':"")
+      +rowHtml(i,!main)+'</div>';
+  }
   function listHtml(){
-    var normal=[],omakase=[];
+    var html='<div class="journey">';
     SCENES.forEach(function(s,i){
       if(criticalOnly&&!s[6])return;
-      if(stateOf(i)==="omakase"&&!s[6])omakase.push(i);else normal.push(i);
+      if(!s[6]&&!showOmakase)return;
+      html+=stopHtml(i);
     });
-    var html='<div class="program-list">'+normal.map(function(i){return rowHtml(i,false);}).join("")+'</div>';
-    if(showOmakase&&omakase.length){
-      html+='<div class="omakase-fold"><button type="button" class="omakase-head'+(omakaseOpen?" open":"")
-        +'" id="omakase-head" aria-expanded="'+omakaseOpen+'"><span>お任せ · Amoré စီစဉ်ပေးမယ် ('+omakase.length+')</span>'
-        +'<span class="chev" aria-hidden="true">▾</span></button>'
-        +(omakaseOpen?'<div class="omakase-list">'+omakase.map(function(i){return rowHtml(i,true);}).join("")+'</div>':"")
-        +'</div>';
-    }
-    return html;
+    return html+'</div>';
   }
   var showOmakase=true, omakaseOpen=false, criticalOnly=false;
   function render(){
     var mains=mainIndexes();
     var chosenCount=mains.filter(isChosen).length;
-    var nextUnchosen=mains.filter(function(i){return !isChosen(i);})[0];
+    var nextUnchosen=mains.filter(function(i){return !isChosen(i);})[0]; NEXT_IDX=(nextUnchosen===undefined?-1:nextUnchosen);
     var cta=nextUnchosen!==undefined
       ? '<button type="button" class="progress-cta" id="progress-cta" data-target="'+nextUnchosen+'">'
         +esc(shortName(SCENES[nextUnchosen][1]))+' ↓</button>'
@@ -820,6 +855,7 @@
       +'<button type="button" class="filter-btn'+(criticalOnly?" on":"")+'" id="filter-critical" aria-pressed="'+criticalOnly+'"><span class="box">'+(criticalOnly?"✓":"")+'</span>အဓိကပဲ · Critical only</button>'
       +'<button type="button" class="filter-btn'+(showOmakase?" on":"")+'" id="filter-omakase" aria-pressed="'+showOmakase+'"><span class="box">'+(showOmakase?"✓":"")+'</span>お任せ ပြမယ် · Show お任せ</button>'
       +'</div>'
+      +(nextUnchosen!==undefined?'<div class="next-banner"><div class="nb-text"><p class="nb-title">Next up: '+esc(shortName(SCENES[nextUnchosen][1]))+'</p><p class="nb-sub">နောက် အဓိက scene · အဓိက '+(mains.length-chosenCount)+' ခု ကျန်သေးတယ်</p></div><button type="button" class="jump-btn" id="jump-next" data-target="'+nextUnchosen+'">နောက် အဓိက scene ↓</button></div>':"")
       +listHtml()
       +'<p class="foot foot-info"><button type="button" class="info-btn" data-info aria-label="အမှတ်အသားများ ရှင်းလင်းချက်" style="margin:0 auto">ⓘ</button></p>'
       +'<p class="foot">Amoré Wedding Tokyo · #ProducedByAmoreMay</p>';
@@ -829,6 +865,8 @@
       var el=document.getElementById("row-"+ctaBtn.getAttribute("data-target"));
       if(el) el.scrollIntoView({behavior:"smooth",block:"center"});
     });
+    var jn=document.getElementById("jump-next");
+    if(jn)jn.addEventListener("click",function(){var el=document.getElementById("row-"+jn.getAttribute("data-target"));if(el)el.scrollIntoView({behavior:"smooth",block:"center"});});
     var fc=document.getElementById("filter-critical");
     if(fc)fc.addEventListener("click",function(){criticalOnly=!criticalOnly;render();});
     var fo=document.getElementById("filter-omakase");
@@ -855,8 +893,8 @@
     var n=Object.keys(pending).length;
     var bar=document.getElementById("save-bar");
     bar.classList.toggle("show",n>0);
-    if(n>0) document.getElementById("save-bar-text").textContent=
-      "● "+n;
+    if(n>0){var mains=mainIndexes(),rem=mains.filter(function(i){return !isChosen(i);}).length;
+      document.getElementById("save-bar-text").textContent="● "+n+(rem>0?" · အဓိက "+rem+" ခု ကျန်သေးတယ်":" · အဓိက ပြည့်ပြီ ♥");}
   }
 
   /* ---------- Bottom sheet ---------- */
