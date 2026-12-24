@@ -462,8 +462,8 @@
         <input id="lock-date" type="text" inputmode="numeric" autocomplete="off" placeholder="YYYY / MM / DD" />
       </div>
       <div class="field">
-        <label for="lock-initials">သတို့သား + သတို့သမီး initials <span class="en">Groom + Bride</span></label>
-        <input id="lock-initials" type="text" autocomplete="off" autocapitalize="characters" placeholder="Initials" />
+        <label for="lock-initials">သတို့သား & သတို့သမီး အစစာလုံး <span class="en">Groom + Bride</span></label>
+        <input id="lock-initials" type="text" autocomplete="off" autocapitalize="characters" placeholder="K&M" />
       </div>
       <button class="unlock-btn" type="submit">ဖွင့်ရန် · Open</button>
       <p class="lock-error" id="lock-error" role="alert">မမှန်သေးပါဘူး — ပြန်စစ်ပြီး ထည့်ကြည့်ပါနော်<br />Please check and try again.</p>
@@ -1129,7 +1129,7 @@
     e.preventDefault();
     var date=dateInput.value.replace(/\D/g,"");
     var initials=document.getElementById("lock-initials").value.replace(/\s+/g,"").toUpperCase();
-    if(date==="20261212"&&initials==="KSHMPS"){
+    if(date==="20261212"&&initials.replace(/&/g,"")==="KM"){
       document.getElementById("lock").classList.add("hidden");
       document.getElementById("content").classList.remove("hidden");
       render();
